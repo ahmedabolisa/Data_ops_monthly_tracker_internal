@@ -1,0 +1,2968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 Strategic Goals — Executive Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0E1F4D;--navy-mid:#1B3470;--blue:#1A5FAD;--blue-lt:#2E78C8;
+  --accent:#0EA5E9;--bg:#F4F7FC;--surface:#FFF;--border:#D6E0F0;
+  --text:#1C2B4A;--muted:#5A6B8A;--green:#16A34A;--green-bg:#DCFCE7;
+  --amber:#D97706;--amber-bg:#FEF3C7;--red:#DC2626;--red-bg:#FEE2E2;
+  --gray:#94A3B8;--gray-bg:#F1F5F9;--purple:#7C3AED;--purple-bg:#EDE9FE;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Mulish',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;}
+
+/* ══════════════════ LOGIN SCREEN ══════════════════ */
+#loginScreen{
+  position:fixed;inset:0;z-index:2000;
+  background:linear-gradient(135deg,var(--navy) 0%,#0A173A 50%,#081229 100%);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+}
+#loginScreen::before{
+  content:'';position:absolute;top:-200px;right:-200px;
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(14,165,233,.12),transparent 65%);
+  pointer-events:none;
+}
+#loginScreen::after{
+  content:'';position:absolute;bottom:-150px;left:-100px;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(26,95,173,.1),transparent 65%);
+  pointer-events:none;
+}
+.login-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);
+  backdrop-filter:blur(20px);
+  border-radius:20px;
+  width:100%;max-width:480px;
+  padding:44px 44px 36px;
+  position:relative;z-index:1;
+  box-shadow:0 32px 80px rgba(0,0,0,.4);
+}
+.login-logo{
+  display:flex;align-items:center;gap:14px;margin-bottom:32px;
+}
+.login-logo-icon{
+  width:48px;height:48px;
+  background:linear-gradient(135deg,var(--accent),var(--blue-lt));
+  border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:white;
+  box-shadow:0 4px 16px rgba(14,165,233,.35);
+}
+.login-logo-text{color:white;}
+.login-logo-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;}
+.login-logo-sub{font-size:11px;color:rgba(255,255,255,.45);letter-spacing:.06em;text-transform:uppercase;margin-top:2px;}
+.login-heading{
+  font-family:'Playfair Display',serif;font-size:26px;color:white;
+  margin-bottom:6px;line-height:1.25;
+}
+.login-heading span{color:var(--accent);}
+.login-sub{font-size:13px;color:rgba(255,255,255,.45);margin-bottom:28px;line-height:1.5;}
+.login-field{margin-bottom:18px;}
+.login-label{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:7px;}
+.login-input{
+  width:100%;padding:12px 14px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:10px;
+  font-family:'Mulish',sans-serif;font-size:14px;color:white;outline:none;
+  transition:all .2s;
+}
+.login-input:focus{border-color:var(--accent);background:rgba(255,255,255,.1);box-shadow:0 0 0 3px rgba(14,165,233,.15);}
+.login-input option{background:#1B3470;color:white;}
+.login-select-wrap{position:relative;}
+.login-select-arrow{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.4);pointer-events:none;font-size:12px;}
+.login-user-role{
+  display:flex;align-items:center;gap:8px;margin-top:8px;
+  font-size:12px;color:rgba(255,255,255,.45);
+  min-height:18px;
+}
+.login-role-pill{
+  padding:2px 9px;border-radius:10px;font-size:10px;font-weight:700;
+}
+.role-sysadmin{background:rgba(124,58,237,.3);color:#C4B5FD;border:1px solid rgba(124,58,237,.4);}
+.role-director{background:rgba(14,165,233,.2);color:#7DD3FC;border:1px solid rgba(14,165,233,.3);}
+.role-manager{background:rgba(22,163,74,.2);color:#86EFAC;border:1px solid rgba(22,163,74,.3);}
+
+/* Mode selector */
+.mode-selector{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px;}
+.mode-btn{
+  padding:14px 12px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.04);
+  color:rgba(255,255,255,.5);cursor:pointer;
+  text-align:center;transition:all .2s;
+}
+.mode-btn.selected{
+  border-color:var(--accent);background:rgba(14,165,233,.15);
+  color:white;box-shadow:0 0 0 2px rgba(14,165,233,.25);
+}
+.mode-btn-icon{font-size:22px;margin-bottom:6px;}
+.mode-btn-label{font-size:13px;font-weight:700;}
+.mode-btn-desc{font-size:10px;color:rgba(255,255,255,.35);margin-top:3px;line-height:1.4;}
+.mode-btn.selected .mode-btn-desc{color:rgba(255,255,255,.55);}
+
+.login-btn{
+  width:100%;padding:14px;
+  background:linear-gradient(135deg,var(--blue),var(--accent));
+  border:none;border-radius:12px;
+  font-family:'Mulish',sans-serif;font-size:15px;font-weight:700;
+  color:white;cursor:pointer;transition:all .2s;
+  box-shadow:0 4px 16px rgba(14,165,233,.3);
+  margin-top:4px;
+}
+.login-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(14,165,233,.4);}
+.login-btn:active{transform:translateY(0);}
+.login-error{
+  background:rgba(220,38,38,.15);border:1px solid rgba(220,38,38,.3);
+  border-radius:8px;padding:10px 14px;margin-bottom:16px;
+  font-size:12.5px;color:#FCA5A5;display:none;
+}
+.login-footer{text-align:center;margin-top:22px;font-size:11px;color:rgba(255,255,255,.2);}
+
+/* ══════════════════ APP SCREEN ══════════════════ */
+#appScreen{display:none;}
+
+/* ── HEADER ── */
+.site-header{background:var(--navy);color:white;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(0,0,0,.25);}
+.header-top{display:flex;align-items:center;justify-content:space-between;padding:10px 28px;border-bottom:1px solid rgba(255,255,255,.1);flex-wrap:wrap;gap:10px;}
+.header-brand{display:flex;align-items:center;gap:12px;}
+.header-logo{width:36px;height:36px;background:linear-gradient(135deg,var(--accent),var(--blue-lt));border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:white;}
+.header-title{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;}
+.header-sub{font-size:10px;color:rgba(255,255,255,.45);letter-spacing:.05em;text-transform:uppercase;margin-top:1px;}
+.header-right{display:flex;align-items:center;gap:10px;}
+.mode-badge{
+  padding:4px 12px;border-radius:12px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+}
+.mode-editor{background:rgba(14,165,233,.25);color:var(--accent);border:1px solid rgba(14,165,233,.35);}
+.mode-preview{background:rgba(22,163,74,.2);color:#86EFAC;border:1px solid rgba(22,163,74,.3);}
+.user-chip{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  border-radius:20px;padding:5px 12px 5px 6px;cursor:pointer;
+  transition:background .15s;
+}
+.user-chip:hover{background:rgba(255,255,255,.12);}
+.user-avatar{
+  width:26px;height:26px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;color:white;flex-shrink:0;
+}
+.user-chip-name{font-size:12px;font-weight:600;color:rgba(255,255,255,.85);}
+.user-chip-role{font-size:10px;color:rgba(255,255,255,.4);}
+.header-icon-btn{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  border-radius:8px;padding:6px 12px;
+  font-size:11px;font-weight:600;color:rgba(255,255,255,.7);
+  cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:5px;
+}
+.header-icon-btn:hover{background:rgba(255,255,255,.14);color:white;}
+.header-icon-btn.logout{border-color:rgba(220,38,38,.3);color:rgba(252,165,165,.7);}
+.header-icon-btn.logout:hover{background:rgba(220,38,38,.15);color:#FCA5A5;}
+
+/* NAV TABS */
+.nav-tabs{display:flex;overflow-x:auto;padding:0 20px;gap:2px;scrollbar-width:none;}
+.nav-tabs::-webkit-scrollbar{display:none;}
+.tab-btn{background:none;border:none;color:rgba(255,255,255,.5);cursor:pointer;padding:9px 15px;font-family:'Mulish',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.04em;white-space:nowrap;border-bottom:3px solid transparent;transition:all .2s;text-transform:uppercase;}
+.tab-btn:hover{color:rgba(255,255,255,.85);}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);}
+.tab-btn.special{color:rgba(255,200,80,.65);}
+.tab-btn.special.active{color:#FCD34D;border-bottom-color:#FCD34D;}
+.tab-btn.admin-tab{color:rgba(196,181,253,.65);}
+.tab-btn.admin-tab.active{color:#C4B5FD;border-bottom-color:#C4B5FD;}
+
+/* PAGE */
+.tab-content{display:none;animation:fadeIn .3s ease;}
+.tab-content.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.page-wrap{max-width:1280px;margin:0 auto;padding:28px 32px;}
+
+/* COVER */
+.cover-hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 60%,var(--blue) 100%);border-radius:16px;padding:56px 52px;color:white;position:relative;overflow:hidden;margin-bottom:24px;}
+.cover-hero::before{content:'';position:absolute;top:-80px;right:-80px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(14,165,233,.18),transparent 70%);}
+.cover-tag{display:inline-block;background:rgba(14,165,233,.25);border:1px solid rgba(14,165,233,.4);border-radius:20px;padding:5px 14px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;}
+.cover-h1{font-family:'Playfair Display',serif;font-size:38px;line-height:1.15;font-weight:700;margin-bottom:14px;}
+.cover-h1 span{color:var(--accent);}
+.cover-desc{font-size:14px;color:rgba(255,255,255,.68);max-width:600px;line-height:1.7;margin-bottom:30px;}
+.cover-stats{display:flex;gap:32px;flex-wrap:wrap;}
+.cover-stat-num{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--accent);}
+.cover-stat-lbl{font-size:10px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em;margin-top:3px;}
+
+/* SECTION HEADER */
+.section-hdr{display:flex;align-items:flex-start;gap:16px;background:white;border-radius:12px;padding:20px 24px;border:1px solid var(--border);margin-bottom:20px;box-shadow:0 2px 8px rgba(14,31,77,.05);position:relative;}
+.section-num{min-width:50px;height:50px;background:linear-gradient(135deg,var(--blue),var(--navy));color:white;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:18px;font-weight:700;line-height:1;}
+.section-num span{font-size:8px;font-family:'Mulish',sans-serif;font-weight:600;letter-spacing:.08em;opacity:.7;margin-top:2px;}
+.section-hdr-body{flex:1;}
+.section-hdr-body h2{font-family:'Playfair Display',serif;font-size:18px;color:var(--navy);margin-bottom:4px;}
+.section-hdr-body p{font-size:12px;color:var(--muted);line-height:1.6;}
+.section-hdr-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:160px;}
+.owner-tag{font-size:11px;color:var(--muted);}
+.owner-tag strong{color:var(--text);}
+
+/* STATUS BADGE */
+.status-wrap{position:relative;display:inline-block;}
+.status-badge{padding:5px 13px;border-radius:16px;font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:5px;}
+.status-badge::before{content:'●';font-size:9px;}
+.status-badge.clickable{cursor:pointer;}
+.status-badge.clickable::after{content:'▾';font-size:8px;margin-left:3px;opacity:.7;}
+.status-on-track{background:var(--green-bg);color:var(--green);}
+.status-at-risk{background:var(--amber-bg);color:var(--amber);}
+.status-off-track{background:var(--red-bg);color:var(--red);}
+.status-pending,.status-not-started{background:var(--gray-bg);color:var(--muted);}
+.status-dropdown{position:absolute;right:0;top:calc(100% + 4px);background:white;border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12);min-width:160px;z-index:300;overflow:hidden;}
+.status-opt{padding:9px 14px;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .1s;}
+.status-opt:hover{background:var(--bg);}
+.status-opt .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.dot-green{background:var(--green);}
+.dot-amber{background:var(--amber);}
+.dot-red{background:var(--red);}
+.dot-gray{background:var(--gray);}
+
+/* GRIDS */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.goals-overview{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:18px;}
+.goal-mini{background:white;border-radius:10px;padding:14px 12px;border:1px solid var(--border);text-align:center;cursor:pointer;transition:all .2s;}
+.goal-mini:hover{box-shadow:0 4px 16px rgba(14,31,77,.12);transform:translateY(-2px);}
+.goal-mini-id{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;}
+.goal-mini-name{font-size:11px;font-weight:600;color:var(--navy);line-height:1.4;margin-bottom:8px;}
+.goal-mini-badge{display:inline-block;padding:3px 9px;border-radius:12px;font-size:10px;font-weight:700;}
+.badge-green{background:var(--green-bg);color:var(--green);}
+.badge-amber{background:var(--amber-bg);color:var(--amber);}
+.badge-red{background:var(--red-bg);color:var(--red);}
+.badge-gray{background:var(--gray-bg);color:var(--muted);}
+
+/* CARDS */
+.card{background:white;border-radius:12px;padding:20px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(14,31,77,.05);position:relative;}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.card-title{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);display:flex;align-items:center;gap:7px;}
+.card-title::before{content:'';display:block;width:3px;height:13px;background:var(--blue);border-radius:2px;}
+.mt-18{margin-top:18px;}
+
+/* EDIT BUTTONS */
+.edit-btn{background:none;border:1px solid var(--border);border-radius:6px;padding:4px 9px;font-size:11px;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:4px;transition:all .15s;font-family:'Mulish',sans-serif;}
+.edit-btn:hover{background:var(--blue);border-color:var(--blue);color:white;}
+.section-edit-btn{position:absolute;top:16px;right:16px;background:rgba(26,95,173,.07);border:1px solid var(--border);border-radius:6px;padding:4px 9px;font-size:11px;color:var(--blue);cursor:pointer;display:flex;align-items:center;gap:4px;transition:all .15s;font-family:'Mulish',sans-serif;}
+.section-edit-btn:hover{background:var(--blue);color:white;}
+
+/* KPI */
+.kpi-list{display:flex;flex-direction:column;gap:13px;}
+.kpi-item{position:relative;}
+.kpi-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;gap:8px;}
+.kpi-name{font-size:12.5px;font-weight:600;color:var(--text);max-width:55%;line-height:1.3;}
+.kpi-vals{font-size:11px;color:var(--muted);text-align:right;display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end;}
+.kpi-vals strong{color:var(--text);font-size:13px;}
+.kpi-bar-wrap{height:7px;background:var(--bg);border-radius:4px;overflow:hidden;}
+.kpi-bar{height:100%;border-radius:4px;transition:width .8s ease;}
+.bar-green{background:linear-gradient(90deg,#16A34A,#22C55E);}
+.bar-amber{background:linear-gradient(90deg,#D97706,#F59E0B);}
+.bar-blue{background:linear-gradient(90deg,#1A5FAD,#2E78C8);}
+.bar-gray{background:var(--border);}
+.kpi-note{font-size:11px;color:var(--muted);margin-top:4px;font-style:italic;}
+.kpi-status-badge{padding:2px 7px;border-radius:10px;font-size:10px;font-weight:700;}
+.range-bar-outer{position:relative;height:20px;background:var(--bg);border-radius:5px;margin:5px 0;}
+.range-target-zone{position:absolute;top:0;bottom:0;background:rgba(26,95,173,.12);border-radius:5px;border:1px dashed #93C5FD;}
+.range-current-zone{position:absolute;top:3px;bottom:3px;border-radius:3px;opacity:.85;}
+.range-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:2px;}
+
+/* MILESTONES */
+.ms-item{padding:11px 13px;background:var(--bg);border-radius:8px;border-left:3px solid var(--border);margin-bottom:7px;}
+.ms-item.done{border-left-color:var(--green);background:#F0FDF4;}
+.ms-item.active{border-left-color:var(--blue);background:#EFF6FF;}
+.ms-item.pending{border-left-color:var(--gray);}
+.ms-q{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px;}
+.ms-text{font-size:11.5px;color:var(--text);line-height:1.5;}
+
+/* INSIGHT BOX */
+.insight-box{background:linear-gradient(135deg,#EFF6FF,#F0F9FF);border:1px solid #BFDBFE;border-radius:10px;padding:15px;font-size:12.5px;color:#1E3A5F;line-height:1.65;}
+.insight-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--blue);margin-bottom:7px;display:block;}
+
+/* STAT BOX */
+.stat-box{background:white;border-radius:12px;padding:18px;border:1px solid var(--border);text-align:center;box-shadow:0 2px 8px rgba(14,31,77,.04);}
+.stat-big{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;line-height:1;margin-bottom:4px;}
+.stat-lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
+.stat-target{font-size:10px;color:var(--muted);margin-top:5px;}
+.col-green{color:var(--green);}
+.col-amber{color:var(--amber);}
+.col-blue{color:var(--blue);}
+
+/* CHART BARS */
+.chart-bars{display:flex;align-items:flex-end;gap:6px;height:100px;margin:10px 0 4px;}
+.chart-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.chart-bar-wrap{flex:1;width:100%;display:flex;align-items:flex-end;}
+.chart-bar-fill{width:100%;border-radius:4px 4px 0 0;}
+.chart-bar-lbl{font-size:9px;color:var(--muted);text-align:center;}
+.chart-bar-val{font-size:10px;font-weight:700;}
+
+/* EXEC */
+.exec-summary{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%);color:white;border-radius:16px;padding:32px 38px;margin-bottom:22px;position:relative;overflow:hidden;}
+.exec-summary h2{font-family:'Playfair Display',serif;font-size:24px;margin-bottom:8px;}
+.exec-summary p{font-size:13px;color:rgba(255,255,255,.68);line-height:1.7;max-width:680px;margin-bottom:20px;}
+.exec-kpi-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;}
+.exec-kpi{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:13px 10px;text-align:center;}
+.exec-kpi-val{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--accent);}
+.exec-kpi-lbl{font-size:9.5px;color:rgba(255,255,255,.45);margin-top:3px;line-height:1.4;text-transform:uppercase;letter-spacing:.05em;}
+.exec-kpi-chg{font-size:10px;margin-top:3px;font-weight:600;}
+.chg-pos{color:#4ADE80;}
+.chg-neu{color:rgba(255,255,255,.4);}
+
+/* MS TABLE */
+.ms-table{width:100%;border-collapse:collapse;font-size:12px;}
+.ms-table th{background:var(--navy);color:white;padding:9px 12px;text-align:left;font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;}
+.ms-table th:first-child{border-radius:8px 0 0 8px;}
+.ms-table th:last-child{border-radius:0 8px 8px 0;}
+.ms-table td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top;}
+.ms-table tr:hover td{background:var(--bg);}
+.ms-table tr:last-child td{border-bottom:none;}
+
+/* TICKET GAUGE */
+.ticket-gauge{height:10px;background:var(--bg);border-radius:6px;overflow:hidden;margin:7px 0;}
+.ticket-used{height:100%;background:linear-gradient(90deg,var(--amber),#F59E0B);border-radius:6px;}
+
+/* DIVIDERS */
+.section-div{margin:24px 0 20px;display:flex;align-items:center;gap:12px;}
+.section-div-line{flex:1;height:1px;background:var(--border);}
+.section-div-txt{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);white-space:nowrap;}
+.page-footer{margin-top:36px;padding:16px 0;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:11px;color:var(--muted);}
+
+/* ══════════════════ MODAL ══════════════════ */
+.modal-overlay{position:fixed;inset:0;background:rgba(14,31,77,.55);backdrop-filter:blur(4px);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.open{display:flex;}
+.modal-box{background:white;border-radius:16px;width:100%;max-width:620px;max-height:90vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 64px rgba(0,0,0,.25);}
+.modal-hdr{background:var(--navy);color:white;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;}
+.modal-hdr h3{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;}
+.modal-hdr .goal-tag{font-size:10px;background:rgba(14,165,233,.3);color:var(--accent);padding:2px 9px;border-radius:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;}
+.modal-close{background:none;border:none;color:rgba(255,255,255,.55);font-size:18px;cursor:pointer;padding:4px;border-radius:4px;transition:color .15s;}
+.modal-close:hover{color:white;}
+.modal-body{padding:22px;overflow-y:auto;flex:1;}
+.modal-footer{padding:14px 22px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end;background:#FAFBFF;}
+.field-group{margin-bottom:16px;}
+.field-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:5px;display:block;}
+.field-input{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:'Mulish',sans-serif;font-size:13px;color:var(--text);background:white;outline:none;transition:border-color .15s;}
+.field-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,95,173,.1);}
+.field-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235A6B8A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;}
+.field-textarea{resize:vertical;min-height:72px;line-height:1.6;}
+.field-hint{font-size:11px;color:var(--muted);margin-top:3px;}
+.modal-section-label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--blue);padding:8px 0 5px;border-bottom:1px solid var(--border);margin-bottom:12px;}
+.btn-cancel{padding:8px 18px;border:1px solid var(--border);background:white;border-radius:8px;font-family:'Mulish',sans-serif;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted);}
+.btn-cancel:hover{background:var(--bg);}
+.btn-save{padding:8px 20px;background:var(--blue);border:none;border-radius:8px;font-family:'Mulish',sans-serif;font-size:13px;font-weight:700;cursor:pointer;color:white;}
+.btn-save:hover{background:var(--navy);}
+.change-note-box{background:var(--bg);border-radius:8px;padding:12px;margin-top:4px;}
+
+/* ══════════════════ TRANSACTIONS ══════════════════ */
+.tx-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px;}
+.tx-filter-select,.tx-search{padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-family:'Mulish',sans-serif;font-size:12px;color:var(--text);background:white;outline:none;}
+.tx-search{flex:1;min-width:180px;}
+.tx-filter-select:focus,.tx-search:focus{border-color:var(--blue);}
+.btn-export{padding:7px 16px;background:var(--green);border:none;border-radius:8px;font-family:'Mulish',sans-serif;font-size:12px;font-weight:700;cursor:pointer;color:white;}
+.btn-clear{padding:7px 16px;background:white;border:1px solid var(--red);border-radius:8px;font-family:'Mulish',sans-serif;font-size:12px;font-weight:700;cursor:pointer;color:var(--red);}
+.tx-summary-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+.tx-stat{background:white;border-radius:10px;padding:14px;border:1px solid var(--border);text-align:center;}
+.tx-stat-num{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--blue);}
+.tx-stat-lbl{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:3px;}
+.tx-table-wrap{background:white;border-radius:12px;border:1px solid var(--border);overflow:hidden;}
+.tx-table{width:100%;border-collapse:collapse;font-size:12px;}
+.tx-table th{background:var(--navy);color:white;padding:10px 12px;text-align:left;font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;}
+.tx-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top;}
+.tx-table tr:last-child td{border-bottom:none;}
+.tx-table tr:hover td{background:#FAFBFF;}
+.tx-goal-tag{display:inline-block;padding:2px 7px;border-radius:10px;font-size:10px;font-weight:700;background:rgba(26,95,173,.1);color:var(--blue);}
+.tx-old{color:var(--muted);text-decoration:line-through;font-size:11.5px;}
+.tx-new{color:var(--navy);font-weight:700;font-size:11.5px;}
+.tx-empty{text-align:center;padding:50px 20px;color:var(--muted);}
+.tx-note{font-size:11px;color:var(--amber);font-style:italic;margin-top:3px;}
+.user-who{font-size:10px;color:var(--muted);margin-top:2px;}
+
+/* ══════════════════ ADMIN PAGE ══════════════════ */
+.admin-hero{background:linear-gradient(135deg,#3B0764,#4C1D95);color:white;border-radius:16px;padding:32px 38px;margin-bottom:22px;position:relative;overflow:hidden;}
+.admin-hero::before{content:'';position:absolute;top:-60px;right:-60px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(196,181,253,.15),transparent 70%);}
+.admin-hero h2{font-family:'Playfair Display',serif;font-size:24px;margin-bottom:6px;}
+.admin-hero p{font-size:13px;color:rgba(255,255,255,.6);line-height:1.6;}
+.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+.admin-stat{background:white;border-radius:10px;padding:16px;border:1px solid var(--border);text-align:center;}
+.admin-stat-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--purple);}
+.admin-stat-lbl{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:3px;}
+.users-table-wrap{background:white;border-radius:12px;border:1px solid var(--border);overflow:hidden;margin-bottom:18px;}
+.users-table{width:100%;border-collapse:collapse;font-size:13px;}
+.users-table th{background:var(--navy);color:white;padding:11px 14px;text-align:left;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;}
+.users-table th:first-child{border-radius:8px 0 0 8px;}
+.users-table th:last-child{border-radius:0 8px 8px 0;}
+.users-table td{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:middle;}
+.users-table tr:last-child td{border-bottom:none;}
+.users-table tr:hover td{background:#FAFBFF;}
+.user-row-avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:white;flex-shrink:0;}
+.role-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700;}
+.role-badge.sysadmin{background:var(--purple-bg);color:var(--purple);}
+.role-badge.director{background:rgba(14,165,233,.15);color:#0369A1;}
+.role-badge.manager{background:var(--green-bg);color:var(--green);}
+.admin-action-btn{padding:5px 11px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;font-family:'Mulish',sans-serif;transition:all .15s;border:1px solid;}
+.btn-reset-pw{border-color:var(--amber);color:var(--amber);background:var(--amber-bg);}
+.btn-reset-pw:hover{background:var(--amber);color:white;}
+.btn-edit-user{border-color:var(--blue);color:var(--blue);background:rgba(26,95,173,.08);}
+.btn-edit-user:hover{background:var(--blue);color:white;}
+.btn-add-user{padding:9px 18px;background:var(--navy);border:none;border-radius:8px;font-family:'Mulish',sans-serif;font-size:13px;font-weight:700;cursor:pointer;color:white;display:flex;align-items:center;gap:6px;}
+.btn-add-user:hover{background:var(--blue);}
+.goal-chips{display:flex;flex-wrap:wrap;gap:4px;}
+.goal-chip{padding:2px 7px;background:rgba(26,95,173,.1);color:var(--blue);border-radius:8px;font-size:10px;font-weight:700;}
+
+/* ══════════════════ PROFILE PAGE ══════════════════ */
+.profile-hero{
+  background:linear-gradient(135deg,var(--navy),var(--navy-mid));
+  border-radius:16px;padding:36px 40px;color:white;
+  display:flex;align-items:center;gap:28px;margin-bottom:22px;
+  position:relative;overflow:hidden;
+}
+.profile-hero::before{content:'';position:absolute;top:-60px;right:-60px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(14,165,233,.12),transparent 70%);}
+.profile-avatar-big{
+  width:80px;height:80px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:white;
+  border:3px solid rgba(255,255,255,.2);flex-shrink:0;
+}
+.profile-name{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;margin-bottom:6px;}
+.profile-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.profile-cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.profile-info-list{display:flex;flex-direction:column;gap:12px;}
+.profile-info-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);}
+.profile-info-row:last-child{border-bottom:none;}
+.profile-info-lbl{font-size:12px;color:var(--muted);font-weight:600;}
+.profile-info-val{font-size:13px;color:var(--text);font-weight:600;text-align:right;}
+.pw-form{display:flex;flex-direction:column;gap:12px;}
+.pw-strength{height:4px;border-radius:2px;margin-top:4px;transition:all .3s;}
+.pw-strength-1{background:var(--red);width:25%;}
+.pw-strength-2{background:var(--amber);width:50%;}
+.pw-strength-3{background:#84CC16;width:75%;}
+.pw-strength-4{background:var(--green);width:100%;}
+.pw-match{font-size:11px;margin-top:3px;}
+.pw-match.ok{color:var(--green);}
+.pw-match.fail{color:var(--red);}
+.btn-change-pw{padding:10px 20px;background:var(--blue);border:none;border-radius:8px;font-family:'Mulish',sans-serif;font-size:13px;font-weight:700;cursor:pointer;color:white;width:100%;}
+.btn-change-pw:hover{background:var(--navy);}
+.alert-box{padding:10px 14px;border-radius:8px;font-size:12.5px;margin-bottom:12px;display:none;}
+.alert-success{background:var(--green-bg);color:var(--green);border:1px solid rgba(22,163,74,.2);}
+.alert-error{background:var(--red-bg);color:var(--red);border:1px solid rgba(220,38,38,.2);}
+
+/* READ-ONLY BANNER */
+.readonly-banner{
+  background:linear-gradient(90deg,rgba(22,163,74,.08),rgba(22,163,74,.04));
+  border:1px solid rgba(22,163,74,.2);
+  border-radius:8px;padding:8px 14px;
+  font-size:12px;color:var(--green);
+  display:flex;align-items:center;gap:8px;margin-bottom:16px;
+}
+
+/* OWN GOAL INDICATOR */
+.your-goal-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  background:rgba(14,165,233,.1);color:var(--blue);
+  border:1px solid rgba(14,165,233,.25);
+  border-radius:10px;padding:2px 8px;font-size:10px;font-weight:700;
+}
+
+/* ── DYNAMIC LIST MODAL ── */
+.dyn-list-wrap{display:flex;flex-direction:column;gap:10px;}
+.dyn-row{border:1px solid var(--border);border-radius:10px;padding:14px 14px 10px;background:var(--bg);position:relative;transition:box-shadow .15s;}
+.dyn-row:hover{box-shadow:0 2px 10px rgba(14,31,77,.08);}
+.dyn-row-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.dyn-row-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--blue);}
+.dyn-row-actions{display:flex;gap:5px;}
+.btn-dyn-remove{padding:3px 9px;border-radius:6px;font-size:11px;font-weight:700;border:1px solid rgba(220,38,38,.35);background:rgba(220,38,38,.07);color:var(--red);cursor:pointer;font-family:'Mulish',sans-serif;transition:all .15s;}
+.btn-dyn-remove:hover{background:var(--red);color:white;border-color:var(--red);}
+.btn-dyn-move{padding:3px 7px;border-radius:6px;font-size:11px;border:1px solid var(--border);background:white;color:var(--muted);cursor:pointer;transition:all .15s;}
+.btn-dyn-move:hover{background:var(--bg);}
+.dyn-row-fields{display:grid;gap:10px;}
+.dyn-row-fields.cols-2{grid-template-columns:1fr 1fr;}
+.dyn-row-fields.cols-3{grid-template-columns:1fr 1fr 1fr;}
+.dyn-add-row{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border:2px dashed var(--border);border-radius:10px;background:transparent;cursor:pointer;font-family:'Mulish',sans-serif;font-size:13px;font-weight:700;color:var(--blue);transition:all .15s;width:100%;}
+.dyn-add-row:hover{border-color:var(--blue);background:rgba(26,95,173,.04);}
+.dyn-empty{text-align:center;padding:24px;color:var(--muted);font-size:13px;}
+.modal-priv-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:10px;font-size:10px;font-weight:700;background:var(--purple-bg);color:var(--purple);border:1px solid rgba(124,58,237,.2);margin-left:8px;}
+.manage-kpis-btn{position:absolute;top:16px;right:130px;background:rgba(124,58,237,.07);border:1px solid rgba(124,58,237,.2);border-radius:6px;padding:4px 9px;font-size:11px;color:var(--purple);cursor:pointer;display:flex;align-items:center;gap:4px;transition:all .15s;font-family:'Mulish',sans-serif;}
+.manage-kpis-btn:hover{background:var(--purple);color:white;}
+
+/* ── SYNC DOT ── */
+.sync-dot{
+  width:9px;height:9px;border-radius:50%;flex-shrink:0;
+  transition:background .4s,box-shadow .4s;
+}
+.sync-dot-live   {background:#4ADE80;box-shadow:0 0 6px rgba(74,222,128,.6);}
+.sync-dot-saved  {background:var(--accent);box-shadow:0 0 8px rgba(14,165,233,.7);animation:syncPulse .5s ease;}
+.sync-dot-received{background:#FCD34D;box-shadow:0 0 8px rgba(252,211,77,.7);animation:syncPulse .5s ease;}
+.sync-dot-offline{background:var(--gray);}
+@keyframes syncPulse{0%{transform:scale(1);}50%{transform:scale(1.6);}100%{transform:scale(1);}}
+
+.sync-status-pill{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  border-radius:20px;padding:4px 11px 4px 8px;
+  font-size:11px;color:rgba(255,255,255,.6);cursor:default;
+}
+.sync-status-pill:hover{background:rgba(255,255,255,.1);}
+
+/* ── TOAST ── */
+#syncToast{
+  position:fixed;bottom:24px;right:24px;z-index:3000;
+  background:var(--navy);border:1px solid rgba(14,165,233,.35);
+  color:white;border-radius:12px;padding:12px 18px;
+  font-size:13px;font-weight:600;
+  box-shadow:0 8px 32px rgba(0,0,0,.3);
+  transform:translateY(80px);opacity:0;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .3s;
+  pointer-events:none;
+}
+#syncToast.show{transform:translateY(0);opacity:1;}
+
+/* ── LIVE ACTIVITY FEED (transactions tab) ── */
+.activity-row-new{
+  animation:rowHighlight 2s ease;
+}
+@keyframes rowHighlight{
+  0%{background:#EFF6FF;}
+  60%{background:#EFF6FF;}
+  100%{background:transparent;}
+}
+
+/* ── WHO'S ONLINE PILLS ── */
+.online-pills{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
+.online-pill{
+  display:flex;align-items:center;gap:5px;
+  padding:3px 10px 3px 6px;border-radius:14px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  font-size:11px;color:rgba(255,255,255,.75);
+}
+.online-pill .pulse{
+  width:6px;height:6px;border-radius:50%;background:#4ADE80;
+  box-shadow:0 0 4px rgba(74,222,128,.7);
+  animation:livePulse 2s ease infinite;
+}
+@keyframes livePulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+.mode-toggle-btn{
+  padding:6px 14px;border-radius:8px;font-size:12px;font-weight:700;
+  cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px;
+  border:1px solid;font-family:'Mulish',sans-serif;
+}
+.to-preview{background:rgba(22,163,74,.15);border-color:rgba(22,163,74,.3);color:#86EFAC;}
+.to-preview:hover{background:rgba(22,163,74,.3);color:white;}
+.to-editor{background:rgba(14,165,233,.15);border-color:rgba(14,165,233,.3);color:var(--accent);}
+.to-editor:hover{background:rgba(14,165,233,.3);color:white;}
+
+/* ── AUTO-RECALC FLASH ── */
+@keyframes recalcFlash{0%{box-shadow:0 0 0 3px rgba(14,165,233,.5);}100%{box-shadow:none;}}
+.recalc-flash{animation:recalcFlash .8s ease;}
+.recalc-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:8px;font-size:10px;font-weight:700;background:rgba(14,165,233,.12);color:var(--accent);border:1px solid rgba(14,165,233,.2);margin-left:4px;}
+
+/* ── INSIGHT BULLETS ── */
+.insight-list{padding-left:0;margin:0;list-style:none;display:flex;flex-direction:column;gap:6px;}
+.insight-list li{display:flex;align-items:flex-start;gap:8px;line-height:1.6;font-size:12.5px;}
+.insight-list li::before{content:'▸';color:var(--blue);font-size:12px;flex-shrink:0;margin-top:1px;}
+
+@media(max-width:900px){
+  .two-col,.goals-overview,.exec-kpi-grid,.admin-stats,.tx-summary-bar{grid-template-columns:1fr 1fr;}
+  .goals-overview{grid-template-columns:repeat(3,1fr);}
+  .profile-cards{grid-template-columns:1fr;}
+  .cover-h1{font-size:28px;}
+  .header-top{flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════ LOGIN SCREEN ════════════════ -->
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="login-logo-icon">DO</div>
+      <div class="login-logo-text">
+        <div class="login-logo-title">2026 Strategic Goals</div>
+        <div class="login-logo-sub">Executive Dashboard · Data Operations</div>
+      </div>
+    </div>
+    <h2 class="login-heading">Welcome back,<br><span>please sign in</span></h2>
+    <p class="login-sub">Select your account and choose your access mode to continue.</p>
+    <div id="loginError" class="login-error"></div>
+    <div class="login-field">
+      <label class="login-label">Account</label>
+      <div class="login-select-wrap">
+        <select class="login-input" id="loginUser" onchange="updateUserRole()">
+          <option value="">— Select your name —</option>
+        </select>
+        <span class="login-select-arrow">▾</span>
+      </div>
+      <div class="login-user-role" id="loginUserRole"></div>
+    </div>
+    <div class="login-field">
+      <label class="login-label">Password</label>
+      <input class="login-input" type="password" id="loginPw" placeholder="Enter your password" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <div class="login-field">
+      <label class="login-label">Access Mode</label>
+      <div class="mode-selector">
+        <div class="mode-btn selected" id="modeBtnEditor" onclick="selectLoginMode('editor')">
+          <div class="mode-btn-icon">✎</div>
+          <div class="mode-btn-label">Editor</div>
+          <div class="mode-btn-desc">Full access to edit data within your assigned goals</div>
+        </div>
+        <div class="mode-btn" id="modeBtnPreview" onclick="selectLoginMode('preview')">
+          <div class="mode-btn-icon">👁</div>
+          <div class="mode-btn-label">Preview</div>
+          <div class="mode-btn-desc">Read-only view of all goals and executive reports</div>
+        </div>
+      </div>
+    </div>
+    <button class="login-btn" onclick="doLogin()">Sign In →</button>
+    <div class="login-footer">2026 Strategic Goals Tracker · Data Operations Management<br>All sessions are logged. Default password: 123456</div>
+  </div>
+</div>
+
+<!-- ════════════════ APP SCREEN ════════════════ -->
+<div id="appScreen">
+  <header class="site-header">
+    <div class="header-top">
+      <div class="header-brand">
+        <div class="header-logo">DO</div>
+        <div>
+          <div class="header-title">2026 Strategic Goals — Executive Dashboard</div>
+          <div class="header-sub">Data Operations · Monthly Performance Review</div>
+        </div>
+      </div>
+      <div class="header-right" id="headerRight"></div>
+    </div>
+    <nav class="nav-tabs" id="navTabs"></nav>
+  </header>
+  <div id="tabContainers"></div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="goal-tag" id="modalGoalTag"></span>
+        <h3 id="modalTitle">Edit</h3>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-save" onclick="saveModal()">💾 Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- STATUS DROPDOWN -->
+<div id="statusDropdown" style="display:none;position:fixed;z-index:500;" onclick="event.stopPropagation()">
+  <div class="status-dropdown" id="statusDropdownInner"></div>
+</div>
+
+<div id="syncToast"></div>
+
+<script>
+'use strict';
+// ══════════════════════════════════════════════════════════════
+// AUTH SYSTEM
+// ══════════════════════════════════════════════════════════════
+function hashPw(s){
+  let h=5381;
+  for(let i=0;i<s.length;i++) h=Math.imul(h,31)+s.charCodeAt(i)|0;
+  return h.toString(36);
+}
+const DEF_HASH = hashPw('123456');
+
+const INIT_USERS = [
+  {id:'u1',name:'Wesam Elsaid',username:'wesam.elsaid',role:'manager',goalIds:['g1'],avatarColor:'#0EA5E9'},
+  {id:'u2',name:'Tamer Zaky',username:'tamer.zaky',role:'manager',goalIds:['g2'],avatarColor:'#16A34A'},
+  {id:'u3',name:'Tamer Arafa',username:'tamer.arafa',role:'manager',goalIds:['g3'],avatarColor:'#D97706'},
+  {id:'u4',name:'Ahmed Adel',username:'ahmed.adel',role:'manager',goalIds:['g4'],avatarColor:'#DC2626'},
+  {id:'u5',name:'Mohamed Salem',username:'mohamed.salem',role:'manager',goalIds:['g5'],avatarColor:'#7C3AED'},
+  {id:'u6',name:'Ahmed Mahmoud',username:'ahmed.mahmoud',role:'sysadmin',goalIds:['g6'],avatarColor:'#0369A1'},
+  {id:'u7',name:'Khaled Shehab',username:'khaled.shehab',role:'director',goalIds:[],avatarColor:'#1A5FAD'},
+];
+
+let USERS=[];
+let CU=null; // current user
+let CM='preview'; // current mode: 'editor'|'preview'
+let _originalMode='preview'; // mode at login time — controls toggle availability
+
+function initials(name){ return name.split(' ').map(p=>p[0]).join('').slice(0,2).toUpperCase(); }
+function avatarHtml(user, size=28){
+  return `<div class="user-avatar" style="width:${size}px;height:${size}px;background:${user.avatarColor||'#1A5FAD'};font-size:${Math.floor(size*.36)}px;">${initials(user.name)}</div>`;
+}
+function roleLabelHtml(role){
+  const m={sysadmin:'🛡 Sys Admin',director:'👔 Director',manager:'📋 Manager'};
+  return `<span class="login-role-pill role-${role}">${m[role]||role}</span>`;
+}
+function roleBadgeHtml(role){
+  const m={sysadmin:'🛡 Sys Admin',director:'👔 Director',manager:'📋 Manager'};
+  return `<span class="role-badge ${role}">${m[role]||role}</span>`;
+}
+
+function canEditGoal(goalId){
+  if(!CU||CM==='preview') return false;
+  if(CU.role==='sysadmin'||CU.role==='director') return true;
+  return CU.goalIds.includes(goalId);
+}
+function canEditExec(){ return CU&&CM==='editor'&&(CU.role==='sysadmin'||CU.role==='director'); }
+function isPrivileged(){ return CU&&(CU.role==='sysadmin'||CU.role==='director'); }
+function isSysAdmin(){ return CU&&CU.role==='sysadmin'; }
+function isEditorMode(){ return CM==='editor'; }
+
+// ══════════════════════════════════════════════════════════════
+// LOGIN UI
+// ══════════════════════════════════════════════════════════════
+let _loginMode='editor';
+function selectLoginMode(m){
+  _loginMode=m;
+  document.getElementById('modeBtnEditor').classList.toggle('selected',m==='editor');
+  document.getElementById('modeBtnPreview').classList.toggle('selected',m==='preview');
+}
+function populateLoginUsers(){
+  const sel=document.getElementById('loginUser');
+  sel.innerHTML='<option value="">— Select your name —</option>';
+  USERS.filter(u=>u.active!==false).forEach(u=>{
+    sel.innerHTML+=`<option value="${u.id}">${u.name}</option>`;
+  });
+}
+function updateUserRole(){
+  const id=document.getElementById('loginUser').value;
+  const div=document.getElementById('loginUserRole');
+  if(!id){ div.innerHTML=''; return; }
+  const u=USERS.find(u=>u.id===id);
+  if(!u){ div.innerHTML=''; return; }
+  div.innerHTML=`${roleLabelHtml(u.role)} <span style="color:rgba(255,255,255,.3);">·</span> <span style="color:rgba(255,255,255,.35);">${u.username}</span>`;
+}
+const SESSION_KEY='execSession2026';
+
+function saveSession(){
+  try{
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify({
+      uid: CU.id, cm: CM, om: _originalMode
+    }));
+  }catch(e){}
+}
+function clearSession(){
+  try{ sessionStorage.removeItem(SESSION_KEY); }catch(e){}
+}
+function restoreSession(){
+  try{
+    const raw=sessionStorage.getItem(SESSION_KEY);
+    if(!raw) return false;
+    const {uid,cm,om}=JSON.parse(raw);
+    const user=USERS.find(u=>u.id===uid&&u.active!==false);
+    if(!user) return false;
+    CU=user; CM=cm||'preview'; _originalMode=om||CM;
+    return true;
+  }catch(e){ return false; }
+}
+
+function doLogin(){
+  const uid=document.getElementById('loginUser').value;
+  const pw=document.getElementById('loginPw').value;
+  const errEl=document.getElementById('loginError');
+  errEl.style.display='none';
+  if(!uid){ errEl.textContent='Please select your account.'; errEl.style.display='block'; return; }
+  if(!pw){ errEl.textContent='Please enter your password.'; errEl.style.display='block'; return; }
+  const user=USERS.find(u=>u.id===uid);
+  if(!user||user.active===false){ errEl.textContent='Account not found or disabled.'; errEl.style.display='block'; return; }
+  if(user.pwHash!==hashPw(pw)){ errEl.textContent='Incorrect password. Please try again.'; errEl.style.display='block'; return; }
+  CU=user;
+  CM=_loginMode;
+  _originalMode=_loginMode;
+  user.lastLogin=new Date().toISOString();
+  saveUsers();
+  saveSession();
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('appScreen').style.display='block';
+  bootApp();
+  document.getElementById('loginPw').value='';
+}
+function doLogout(){
+  clearSession();
+  CU=null; CM='preview'; _originalMode='preview';
+  document.getElementById('loginScreen').style.display='flex';
+  document.getElementById('appScreen').style.display='none';
+  document.getElementById('loginPw').value='';
+  document.getElementById('loginError').style.display='none';
+  populateLoginUsers();
+}
+
+function toggleMode(){
+  if(!CU||_originalMode!=='editor') return;
+  const editorOnlyTabs=['tx','admin','profile'];
+  CM=CM==='editor'?'preview':'editor';
+  if(CM==='preview'&&editorOnlyTabs.includes(_activeTab)) _activeTab='cover';
+  saveSession();
+  buildHeader();
+  rerenderAllGoals();
+  renderTransactions();
+  showTab(_activeTab);
+}
+
+// ══════════════════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════════════════
+let S={
+  meta:{period:'February — 2026',preparedDate:'March 2026'},
+  cover:{kpiCount:22,goalCount:6,onTrackPct:'6/6'},
+  goals:[
+    {id:'g1',num:1,name:'AI Data Coverage via Synthetic Data',owner:'Wesam Elsaid',pillar:'AI-Native Operations & Cost Excellence',status:'On Track',
+     desc:'Accelerate AI model training through synthetic data generation and supplier coverage expansion across FMD, Part Weight, and MFR Sites datasets.',
+     insight:'Supplier pool expanded 4.3× (830→3,562 PLs). FMD 6-March production run underway. MFR Sites recipe expansion analysis due end-March.',
+     kpis:[
+       {id:'g1k1',name:'FMD Synthetic Coverage',current:'1.4%',target:'3.5%',prev:'0%',isRange:false,barPct:40,barColor:'amber',status:'On Track',trend:'↑',note:'830→3,562 PLs supplier pool. March run started 6-March. Production target Q3-2026.'},
+       {id:'g1k2',name:'Part Weight Synthetic Coverage',current:'3%',target:'20%',prev:'—',isRange:false,barPct:15,barColor:'amber',status:'On Track',trend:'↑',note:'Resistors model: 2.4M/5.9M blanks. Capacitors being prepared.'},
+       {id:'g1k3',name:'Unconfirmed Parts Model Coverage',current:'70%',target:'80%',prev:'70%',isRange:false,barPct:87.5,barColor:'blue',status:'On Track',trend:'→',note:'Stable Jan→Feb. Daily run automation in progress.'},
+       {id:'g1k4',name:'MFR Sites Synthetic Data Coverage',current:'3.5–9.4%',target:'6–16%',prev:'3.5–8.5%',isRange:true,rangeCurrLo:3.5,rangeCurrHi:9.4,rangeTgtLo:6,rangeTgtHi:16,rangeScale:20,status:'On Track',trend:'↑',note:'Analysis for new recipes and taxonomy rules due end of March.'}
+     ],
+     milestones:[
+       {id:'g1m1',q:'Q1 — Active',text:'FMD infra → production; Unconfirmed Parts >70%',status:'active'},
+       {id:'g1m2',q:'Q2',text:'Scale FMD synthetic → 3–4%; overall coverage ~30%',status:'pending'},
+       {id:'g1m3',q:'Q3',text:'Run Part Weight model; coverage +10–15% → ~50%',status:'pending'},
+       {id:'g1m4',q:'Q4',text:'Expand MFR Sites → ~15%; finalize improvements',status:'pending'}
+     ],
+     trendChart:[{label:'Jan',val:0,color:'#94A3B8',opacity:1},{label:'Feb',val:40,color:'#F59E0B',opacity:1},{label:'Q1 Tgt',val:72,color:'#CBD5E1',opacity:0.35},{label:'Annual',val:100,color:'#CBD5E1',opacity:0.35}],
+     trendNote:'FMD model scope expanded from 830 to 3,562 PL/Suppliers (6-March run).'},
+    {id:'g2',num:2,name:'Reduce Cost-per-Part via AI-Driven Process Efficiency',owner:'Tamer Zaky',pillar:'AI-Native Operations & Cost Excellence',status:'On Track',
+     desc:'Drive operational efficiency through AI-powered workflow automation, reducing manual data processing steps and cost per enriched part.',
+     insight:'Cost-per-part reduction doubled month-over-month (5%→10%). Dashboard 80% complete — full tracking capability launching March.',
+     kpis:[
+       {id:'g2k1',name:'Cost-per-Part Reduction',current:'10%',target:'10–20%',prev:'5%',isRange:true,rangeCurrLo:10,rangeCurrHi:10,rangeTgtLo:10,rangeTgtHi:20,rangeScale:20,status:'On Track',trend:'↑↑',note:'Dashboard 80% complete. At lower bound of target range.'},
+       {id:'g2k2',name:'AI Workflow Automation Rate',current:'TBD',target:'TBD',prev:'—',isRange:false,barPct:0,barColor:'gray',status:'Pending',trend:'—',note:'Task timesheet collection starts March.'},
+       {id:'g2k3',name:'Manual Processing Steps Eliminated',current:'TBD',target:'TBD',prev:'—',isRange:false,barPct:5,barColor:'gray',status:'Pending',trend:'—',note:'5% baseline established.'}
+     ],
+     milestones:[
+       {id:'g2m1',q:'Q1 — Active',text:'Finalize cost baseline ✓ · Build cost-per-part dashboard (80% done)',status:'active'},
+       {id:'g2m2',q:'Q2',text:'Implement AI-assisted workflows · Simplify manual steps',status:'pending'},
+       {id:'g2m3',q:'Q3',text:'Scale improvements · Target 7–10% cost reduction',status:'pending'},
+       {id:'g2m4',q:'Q4',text:'Finalize & optimize · Achieve 10–20% reduction',status:'pending'}
+     ],
+     trendChart:[{label:'Jan',val:30,color:'#60A5FA',opacity:1},{label:'Feb',val:50,color:'#16A34A',opacity:1},{label:'Mar',val:5,color:'#CBD5E1',opacity:0.3},{label:'Q4 Tgt',val:100,color:'#CBD5E1',opacity:0.3}],
+     trendNote:'Cost reduction doubled month-over-month.',
+     extraStats:[{val:'10%',lbl:'Cost-per-Part Reduction',target:'Target: 10–20%',color:'green'},{val:'80%',lbl:'Dashboard Complete',target:'Target: 100% Q1',color:'blue'}]},
+    {id:'g3',num:3,name:'Reduce Time-to-Market with High-Quality Deliverables via AI & Automation',owner:'Tamer Arafa',pillar:'Reliability, Quality & Velocity at Scale',status:'On Track',
+     desc:'Maintain rigorous SLA performance across DDF/WDA, events classification, document updates, and PCN processing.',
+     insight:'4 of 7 SLA metrics at 100%. PCN Critical SLA surged +9pp to 89%. Ticket utilization at 66% of Q1 budget.',
+     kpis:[
+       {id:'g3k1',name:'DDF / WDA SLA',current:'100%',target:'100%',prev:'100%',isRange:false,barPct:100,barColor:'green',status:'On Track',trend:'→',note:'Sustained at 100%.'},
+       {id:'g3k2',name:'Events Classification SLA (3H–15H)',current:'100%',target:'100%',prev:'100%',isRange:false,barPct:100,barColor:'green',status:'On Track',trend:'→',note:'Sustained at 100%.'},
+       {id:'g3k3',name:'Doc Update SLA (Parametric)',current:'92%',target:'100%',prev:'94%',isRange:false,barPct:92,barColor:'amber',status:'On Track',trend:'↓',note:'↓ from 94% Jan. Monitoring required.'},
+       {id:'g3k4',name:'Doc Update SLA (Others)',current:'98%',target:'100%',prev:'98%',isRange:false,barPct:98,barColor:'green',status:'On Track',trend:'→',note:'Stable.'},
+       {id:'g3k5',name:'PCN Critical SLA',current:'89%',target:'100%',prev:'80%',isRange:false,barPct:89,barColor:'green',status:'On Track',trend:'↑↑',note:'+9pp improvement.'},
+       {id:'g3k6',name:'PCN Non-Critical SLA',current:'93%',target:'100%',prev:'90%',isRange:false,barPct:93,barColor:'green',status:'On Track',trend:'↑',note:'+3pp improvement.'}
+     ],
+     tickets:{used:16,total:24,prevUsed:8,label:'Subscriber Tickets / Quarter'},
+     milestones:[
+       {id:'g3m1',q:'Q1 — Active',text:'Fix quality issues · Action plans via Data Automation, ML & Process Optimization',status:'active'},
+       {id:'g3m2',q:'Q2',text:'Monitor & fine-tune · Ensure SLAs on target',status:'pending'},
+       {id:'g3m3',q:'Q3',text:'Strengthen & scale automation to more areas',status:'pending'},
+       {id:'g3m4',q:'Q4',text:'Sustain & adapt · End year with full SLA compliance',status:'pending'}
+     ]},
+    {id:'g4',num:4,name:'Expand Customer Data Coverage to Enable Scale, Automation & AI Intelligence',owner:'Ahmed Adel',pillar:'Reliability, Quality & Velocity at Scale',status:'On Track',
+     desc:'Achieve comprehensive data coverage across strategic, renewal, and new logo customer accounts.',
+     insight:'Strategic customer base grew to 263 (+9). 207/230 Renewal at target. 12/16 New Logo at ≥92% coverage.',
+     kpis:[
+       {id:'g4k1',name:'Strategic Customers ≥90% Brand Promise Coverage',current:'89%',target:'≥90%',prev:'90.2%',isRange:false,barPct:98.9,barColor:'amber',status:'On Track',trend:'↓',note:'Customer base grew 254→263 (+9). 50K parts added to Not Done.'},
+       {id:'g4k2',name:'Arrow NPI SLA (Parametric & Image)',current:'100%',target:'100%',prev:'100%',isRange:false,barPct:100,barColor:'green',status:'On Track',trend:'→',note:'Jan–Feb Total Input: 7,500 PNs · Real Developed: 5,500 PNs.'},
+       {id:'g4k3',name:'Renewal Customers: +5% Coverage Increase',current:'207/230',target:'+5% / ≥92%',prev:'—',isRange:false,barPct:90,barColor:'blue',status:'On Track',trend:'↑',note:'207 achieved · 23 in progress (Q1:4, Q2:9, Q3:3, Q4:7).'},
+       {id:'g4k4',name:'New Logo Customers: ≥92% Coverage',current:'12/16',target:'16',prev:'—',isRange:false,barPct:75,barColor:'blue',status:'On Track',trend:'↑',note:'4 currently in progress.'}
+     ],
+     growth:{from:254,to:263,added:9,label:'Strategic Customer Growth'},
+     milestones:[
+       {id:'g4m1',q:'Q1 — Active',text:'Foundation & Alignment — 263 customers (+9)',status:'active'},
+       {id:'g4m2',q:'Q2–Q3',text:'Execution & Acceleration — achieve major target coverage',status:'pending'},
+       {id:'g4m3',q:'Q4',text:'Validation & Finalization — confirm end-of-year targets',status:'pending'}
+     ]},
+    {id:'g5',num:5,name:'Transform Workforce Capabilities for an AI-First Future',owner:'Mohamed Salem',pillar:'Talent Transformation & Future-Critical Skills',status:'On Track',
+     desc:'Upskill the workforce in AI & Automation competencies and transition employees into specialized AI/Automation roles.',
+     insight:'Training at 37% (↑ from 30%). Q1 milestone of 60–70% requires acceleration. 16 employees in AI roles. Hossam Ashraf transfer pending.',
+     kpis:[
+       {id:'g5k1',name:'Training Completion Rate (128 employees)',current:'37%',target:'100%',prev:'30%',isRange:false,barPct:37,barColor:'blue',status:'On Track',trend:'↑',note:'Q1 milestone: 60–70%.'},
+       {id:'g5k2',name:'Employees in AI / Automation Roles',current:'4%',target:'10–20%',prev:'4%',isRange:true,rangeCurrLo:4,rangeCurrHi:4,rangeTgtLo:10,rangeTgtHi:20,rangeScale:25,status:'On Track',trend:'→',note:'16 employees: ML:3, Data Auto:8, AI Dev:5.'}
+     ],
+     trendChart:[{label:'Jan',val:30,color:'#60A5FA',opacity:1},{label:'Feb',val:37,color:'#16A34A',opacity:1},{label:'Q1 Tgt',val:65,color:'#CBD5E1',opacity:0.35},{label:'Year',val:100,color:'#CBD5E1',opacity:0.35}],
+     trendNote:'Training accelerating — Q1 milestone 60–70% target.',
+     milestones:[
+       {id:'g5m1',q:'Q1 Jan',text:'30% training completion baseline set',status:'done'},
+       {id:'g5m2',q:'Q1 Feb',text:'37% completion — 7pp gain; Hossam Ashraf pending transfer',status:'active'},
+       {id:'g5m3',q:'Q1 Mar',text:'Reach 60–70% Q1 milestone',status:'pending'},
+       {id:'g5m4',q:'Q2–Q4',text:'100% training; 10–20% workforce in AI/Automation roles',status:'pending'}
+     ]},
+    {id:'g6',num:6,name:'Build AI-Powered Analytics Intelligence Products',owner:'Ahmed Mahmoud',pillar:'Intelligence Innovation: New Product Features',status:'On Track',
+     desc:'Build and deploy AI-powered analytics solutions generating measurable business value.',
+     insight:'PCN Navigation in deployment. Battery Technology Trends and Obsolescence Analysis in design phase. First release planned Q2 2026.',
+     kpis:[
+       {id:'g6k1',name:'Solutions in Deployment',current:'1',target:'3',prev:'1',isRange:false,barPct:33,barColor:'green',status:'On Track',trend:'→',note:'PCN Navigation deployed.'},
+       {id:'g6k2',name:'Solutions Under Design',current:'2',target:'4',prev:'0',isRange:false,barPct:50,barColor:'blue',status:'On Track',trend:'↑↑',note:'Battery Technology Trends + Obsolescence & Lifecycle Analysis.'},
+       {id:'g6k3',name:'Solutions Released to Customers',current:'0',target:'TBD',prev:'0',isRange:false,barPct:0,barColor:'gray',status:'Pending',trend:'—',note:'First release planned Q2 2026.'}
+     ],
+     solutions:[{name:'PCN Navigation',stage:'Deployment',color:'#16A34A',bg:'#DCFCE7'},{name:'Battery Technology Trends',stage:'Design',color:'#1A5FAD',bg:'#DBEAFE'},{name:'Obsolescence & Lifecycle Analysis',stage:'Design',color:'#1A5FAD',bg:'#DBEAFE'}],
+     milestones:[
+       {id:'g6m1',q:'Q1 Feb',text:'PCN Navigation in active deployment',status:'done'},
+       {id:'g6m2',q:'Q1–Q2',text:'Battery Technology Trends & Obsolescence in design',status:'active'},
+       {id:'g6m3',q:'Q2 2026',text:'First customer-facing analytics release',status:'pending'},
+       {id:'g6m4',q:'Q4 2026',text:'3 deployed + 4 designed; full portfolio active',status:'pending'}
+     ]}
+  ],
+  exec:{
+    statement:'The organization is executing on its 2026 AI strategy with discipline. All 6 goals are on track with no escalations required. Primary watch items for March: training pace (Goal 5) and FMD production run (Goal 1).',
+    headlines:[
+      {id:'eh1',label:'Goals On Track',value:'6/6',change:'→',changeType:'pos'},
+      {id:'eh2',label:'KPIs Tracked',value:'22',change:'→',changeType:'neu'},
+      {id:'eh3',label:'FMD Coverage',value:'1.4%',change:'↑',changeType:'pos'},
+      {id:'eh4',label:'Cost Reduction',value:'10%',change:'↑↑',changeType:'pos'},
+      {id:'eh5',label:'Training Progress',value:'37%',change:'+7pp',changeType:'pos'},
+      {id:'eh6',label:'SLAs at 100%',value:'4/7',change:'→',changeType:'neu'}
+    ],
+    highlights:[
+      {id:'hl1',icon:'✓',type:'pos',title:'AI Model Expansion',text:'FMD supplier pool 4.3× expanded (830→3,562). 1.6M synthetic parts in offline database. Scale run started 6-March.'},
+      {id:'hl2',icon:'✓',type:'pos',title:'Cost Momentum',text:'Cost-per-part reduction doubled (5%→10%) month-over-month. Dashboard 80% complete.'},
+      {id:'hl3',icon:'✓',type:'pos',title:'Quality Leadership',text:'4 of 7 SLA metrics at 100%. PCN Critical SLA surged +9pp to 89%.'},
+      {id:'hl4',icon:'✓',type:'pos',title:'Customer Base Growing',text:'Strategic customer count up to 263 (+9). 207 of 230 Renewal Customers at target.'},
+      {id:'hl5',icon:'◐',type:'amber',title:'Training Acceleration Needed',text:'At 37%, Q1 milestone of 60–70% requires focused effort in March.'},
+      {id:'hl6',icon:'✓',type:'pos',title:'First Analytics Solution Deployed',text:'PCN Navigation in deployment; 2 solutions in design pipeline.'}
+    ],
+    actions:[
+      {id:'ap1',goal:'Goal 1',title:'FMD Production Run',text:'6-March large-scale run launched. Monitor throughput and output quality.',urgency:'blue'},
+      {id:'ap2',goal:'Goal 2',title:'Dashboard Completion',text:'Finalize cost-per-part dashboard. Onboard sourcing team.',urgency:'blue'},
+      {id:'ap3',goal:'Goal 5',title:'Training Acceleration',text:'Push training from 37% toward 60–70% Q1 target. Confirm Hossam Ashraf transfer.',urgency:'amber'},
+      {id:'ap4',goal:'Goal 1',title:'MFR Sites Analysis',text:'Deliver expanded recipe and taxonomy analysis by end of March.',urgency:'blue'}
+    ]
+  },
+  transactions:[]
+};
+
+// ══════════════════════════════════════════════════════════════
+// CLOUD SYNC ENGINE  ·  JSONBin.io REST + Polling
+// ─────────────────────────────────────────────────────────────
+//  Cloud (JSONBin)  →  single source of truth for ALL machines
+//  localStorage     →  local cache / offline fallback
+//  BroadcastChannel →  instant same-browser-tab notification
+//
+//  Setup (one-time, by system admin):
+//    1. Free account at jsonbin.io → copy X-Access-Key
+//    2. Paste key in Admin → Cloud Sync panel
+//    3. App auto-creates two bins (state + users) on first save
+//    4. Share the same HTML file — everyone connects to same bins
+// ══════════════════════════════════════════════════════════════
+const SYNC_KEY    = 'execDashboard2026';
+const USERS_KEY   = 'execUsers2026';
+const CLOUD_CFG_KEY = 'execCloudCfg2026';
+const SYNC_CHN    = 'execDashboard2026_sync';
+
+const JSONBIN_BASE = 'https://api.jsonbin.io/v3';
+const POLL_INTERVAL_MS = 5000;   // poll every 5 s when tab is visible
+const POLL_HIDDEN_MS   = 30000;  // poll every 30 s when tab is hidden
+
+let _syncChannel  = null;
+let _syncPaused   = false;
+let _pollTimer    = null;
+let _cloudReady   = false;
+let _lastCloudTs  = 0;    // epoch ms of last version we pulled/pushed
+let _lastEtag     = '';   // ETag for conditional GET (avoids re-parsing unchanged data)
+let _savePending  = false;
+let _saveTimer    = null;
+
+// ── Config helpers
+function getCloudCfg(){ try{return JSON.parse(localStorage.getItem(CLOUD_CFG_KEY)||'null');}catch(e){return null;} }
+function saveCloudCfg(cfg){ localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cfg)); }
+function isCloudReady(){ return _cloudReady && !!getCloudCfg()?.apiKey && !!getCloudCfg()?.stateBin; }
+
+// ── JSONBin REST wrappers ─────────────────────────────────────
+
+async function cloudGet(binId, apiKey){
+  const r = await fetch(`${JSONBIN_BASE}/b/${binId}/latest`, {
+    headers:{ 'X-Access-Key': apiKey, 'X-Bin-Meta': 'false' }
+  });
+  if(!r.ok) throw new Error(`GET ${binId} → ${r.status}`);
+  const etag = r.headers.get('ETag')||'';
+  const json = await r.json();
+  return { data: json.record || json, etag };
+}
+
+async function cloudSet(binId, apiKey, payload){
+  const r = await fetch(`${JSONBIN_BASE}/b/${binId}`, {
+    method: 'PUT',
+    headers:{ 'Content-Type':'application/json', 'X-Access-Key': apiKey, 'X-Bin-Versioning':'false' },
+    body: JSON.stringify(payload)
+  });
+  if(!r.ok) throw new Error(`PUT ${binId} → ${r.status}`);
+  return r.json();
+}
+
+async function cloudCreate(apiKey, name, payload){
+  const r = await fetch(`${JSONBIN_BASE}/b`, {
+    method: 'POST',
+    headers:{ 'Content-Type':'application/json', 'X-Access-Key': apiKey,
+              'X-Bin-Name': name, 'X-Bin-Private': 'true' },
+    body: JSON.stringify(payload)
+  });
+  if(!r.ok) throw new Error(`CREATE ${name} → ${r.status}`);
+  const j = await r.json();
+  return j.metadata?.id || j.record?.metadata?.id;
+}
+
+// ── First-time bootstrap: create bins and save config ─────────
+async function cloudBootstrap(apiKey){
+  updateSyncDot('saving');
+  try{
+    // Create state bin
+    const stateBin = await cloudCreate(apiKey, 'exec-dashboard-2026-state', {
+      ...S, _ts: Date.now(), _by: CU?.name||'System'
+    });
+    // Create users bin
+    const usersBin = await cloudCreate(apiKey, 'exec-dashboard-2026-users', USERS);
+    const cfg = { apiKey, stateBin, usersBin, createdAt: new Date().toISOString() };
+    saveCloudCfg(cfg);
+    _cloudReady = true;
+    _lastCloudTs = Date.now();
+    startPolling();
+    updateSyncDot('live');
+    buildHeader();
+    return cfg;
+  }catch(err){
+    console.error('Cloud bootstrap error:', err);
+    updateSyncDot('offline');
+    throw err;
+  }
+}
+
+// ── Save state to cloud ───────────────────────────────────────
+async function cloudSaveState(){
+  if(!isCloudReady()) return;
+  const cfg = getCloudCfg();
+  const ts = Date.now();
+  _lastCloudTs = ts;
+  const payload = { ...S, _ts: ts, _by: CU?.name||'System' };
+  try{
+    await cloudSet(cfg.stateBin, cfg.apiKey, payload);
+    broadcastChange('stateUpdate', null);
+    updateSyncDot('saved');
+  }catch(err){
+    console.error('Cloud save error:', err);
+    updateSyncDot('offline');
+    // Re-attempt in 5s
+    setTimeout(cloudSaveState, 5000);
+  }
+}
+
+async function cloudSaveUsers(){
+  if(!isCloudReady()) return;
+  const cfg = getCloudCfg();
+  try{ await cloudSet(cfg.usersBin, cfg.apiKey, USERS); }
+  catch(err){ console.error('Cloud users save error:', err); }
+}
+
+// ── Debounced save: write to localStorage instantly, push to cloud after 800ms
+function saveState(){
+  try{ localStorage.setItem(SYNC_KEY, JSON.stringify(S)); }catch(e){}
+  updateSyncDot('saved');
+  broadcastChange('stateUpdate', null);
+  if(!isCloudReady()) return;
+  if(_saveTimer) clearTimeout(_saveTimer);
+  _saveTimer = setTimeout(cloudSaveState, 800);
+}
+
+function loadState(){
+  try{ const s=localStorage.getItem(SYNC_KEY); if(s) S=JSON.parse(s); }catch(e){}
+}
+
+function saveUsers(){
+  localStorage.setItem(USERS_KEY, JSON.stringify(USERS));
+  broadcastChange('usersUpdate', null);
+  if(isCloudReady()) cloudSaveUsers();
+}
+
+function loadUsers(){
+  try{
+    const s=localStorage.getItem(USERS_KEY);
+    if(s) USERS=JSON.parse(s);
+    else{
+      USERS=INIT_USERS.map(u=>({...u,pwHash:DEF_HASH,mustChangePw:false,lastLogin:null,active:true}));
+      saveUsers();
+    }
+  }catch(e){
+    USERS=INIT_USERS.map(u=>({...u,pwHash:DEF_HASH,mustChangePw:false,lastLogin:null,active:true}));
+  }
+}
+
+// ── Poll cloud for changes from other machines ────────────────
+async function pollCloud(){
+  if(!isCloudReady()||_syncPaused) return;
+  const cfg = getCloudCfg();
+  try{
+    // --- State ---
+    const { data: raw, etag } = await cloudGet(cfg.stateBin, cfg.apiKey);
+    const incomingTs = raw._ts||0;
+    if(etag !== _lastEtag && incomingTs > _lastCloudTs){
+      _lastEtag   = etag;
+      _lastCloudTs = incomingTs;
+      const who = raw._by||'';
+      const payload = {...raw}; delete payload._ts; delete payload._by;
+      _syncPaused = true;
+      S = payload;
+      localStorage.setItem(SYNC_KEY, JSON.stringify(S));
+      _syncPaused = false;
+      updateSyncDot('received');
+      rerenderCurrentTab();
+      updateTxBadge();
+      if(who && CU && who !== CU.name) showSyncToast(who);
+    }
+    // --- Users ---
+    const { data: usersRaw } = await cloudGet(cfg.usersBin, cfg.apiKey);
+    if(Array.isArray(usersRaw) && usersRaw.length){
+      USERS = usersRaw;
+      localStorage.setItem(USERS_KEY, JSON.stringify(USERS));
+      if(document.getElementById('loginUser')) populateLoginUsers();
+    }
+    updateSyncDot('live');
+  }catch(err){
+    console.warn('Poll error:', err);
+    updateSyncDot('offline');
+  }
+}
+
+function startPolling(){
+  if(_pollTimer) clearInterval(_pollTimer);
+  const interval = document.hidden ? POLL_HIDDEN_MS : POLL_INTERVAL_MS;
+  _pollTimer = setInterval(()=>{
+    if(!document.hidden) pollCloud();
+  }, interval);
+  // immediate first poll
+  setTimeout(pollCloud, 1000);
+  // adjust interval when tab visibility changes
+  document.addEventListener('visibilitychange', ()=>{
+    if(_pollTimer) clearInterval(_pollTimer);
+    _pollTimer = setInterval(pollCloud, document.hidden ? POLL_HIDDEN_MS : POLL_INTERVAL_MS);
+    if(!document.hidden) pollCloud(); // immediate sync on tab focus
+  });
+}
+
+// ── Same-browser tab sync (BroadcastChannel + storage event)──
+function syncFromStorage(senderName){
+  if(_syncPaused) return;
+  _syncPaused = true;
+  try{
+    const raw = localStorage.getItem(SYNC_KEY);
+    if(!raw){ _syncPaused=false; return; }
+    S = JSON.parse(raw);
+    rerenderCurrentTab();
+    updateTxBadge();
+    if(senderName && CU && senderName!==CU.name) showSyncToast(senderName);
+  }catch(e){}
+  _syncPaused = false;
+}
+
+function broadcastChange(type, payload){
+  if(!_syncChannel) return;
+  try{ _syncChannel.postMessage({type, payload, from:CU?.name||'System', ts:new Date().toISOString()}); }catch(e){}
+}
+
+// ── Re-render active tab
+function rerenderCurrentTab(){
+  const id = _activeTab;
+  if(!id) return;
+  if(id==='cover')        renderCover();
+  else if(id==='exec')    renderExec();
+  else if(id==='tx')      rerenderTx();
+  else if(id==='admin')   renderAdmin();
+  else if(id==='profile') renderProfile();
+  else { const g=goalById(id); if(g) renderGoalPage(id); }
+  renderCover();
+}
+
+// ── Initialise all sync mechanisms
+function initSyncChannel(){
+  // BroadcastChannel (same browser)
+  try{
+    _syncChannel = new BroadcastChannel(SYNC_CHN);
+    _syncChannel.onmessage = (e)=>{
+      const {type, from} = e.data||{};
+      if(type==='stateUpdate')  syncFromStorage(from);
+      if(type==='usersUpdate'){ loadUsers(); populateLoginUsers(); }
+      if(type==='presence' && _activeTab==='tx') rerenderTx();
+    };
+  }catch(err){ _syncChannel=null; }
+
+  // storage event (different windows, same machine)
+  window.addEventListener('storage', (e)=>{
+    if(e.key===SYNC_KEY)    syncFromStorage('Another user');
+    if(e.key===USERS_KEY){  loadUsers(); populateLoginUsers(); }
+    if(e.key===CLOUD_CFG_KEY){ location.reload(); }
+  });
+
+  // Cloud sync (cross-machine)
+  const cfg = getCloudCfg();
+  if(cfg && cfg.apiKey && cfg.stateBin){
+    _cloudReady = true;
+    startPolling();
+    updateSyncDot('live');
+  } else {
+    updateSyncDot('offline');
+  }
+}
+
+// ── Sync indicator dot & label
+function updateSyncDot(state){
+  document.querySelectorAll('.sync-dot').forEach(dot=>{
+    dot.className = 'sync-dot sync-dot-'+state;
+  });
+  const labels={live:'☁ Cloud Sync',saving:'Saving…',saved:'Saved ✓',received:'Syncing…',offline:'Local Only'};
+  document.querySelectorAll('.sync-label').forEach(el=>{ el.textContent=labels[state]||'Sync'; });
+  if(state==='received'||state==='saved'){
+    clearTimeout(updateSyncDot._t);
+    updateSyncDot._t = setTimeout(()=>updateSyncDot('live'), 2000);
+  }
+}
+
+// ── Toast
+let _toastTimer = null;
+function showSyncToast(name){
+  const t=document.getElementById('syncToast');
+  if(!t) return;
+  t.textContent=`☁ ${name} saved updates`;
+  t.classList.add('show');
+  clearTimeout(_toastTimer);
+  _toastTimer=setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+// ══════════════════════════════════════════════════════════════
+// CLOUD SYNC SETUP UI  (admin only — shown in Admin page)
+// ══════════════════════════════════════════════════════════════
+function openCloudSetup(){
+  const cfg = getCloudCfg()||{};
+  _MC = null; // clear any old modal state
+  const isConfigured = !!(cfg.apiKey && cfg.stateBin);
+  openModal({
+    tag:'☁ CLOUD',
+    title: isConfigured ? 'Cloud Sync — Reconfigure' : 'Connect to Cloud Storage',
+    fields:[
+      { id:'apiKey', label:'JSONBin.io API Key (X-Access-Key)',
+        type:'text', value: cfg.apiKey||'',
+        hint:'1. Go to jsonbin.io  →  Sign Up (free)  →  Dashboard  →  API Keys  →  Copy your key' }
+    ],
+    onSave: async (v)=>{
+      const apiKey = v.apiKey.trim();
+      if(!apiKey){ alert('API key is required.'); return; }
+      // Show progress
+      const btn = document.querySelector('.btn-save');
+      if(btn){ btn.textContent='⏳ Connecting…'; btn.disabled=true; }
+      try{
+        if(isConfigured && cfg.apiKey===apiKey){
+          // Same key — just re-test and re-enable polling
+          _cloudReady=true; startPolling(); updateSyncDot('live');
+          buildHeader(); renderAdmin();
+          alert('✅ Cloud sync re-enabled.');
+        } else {
+          // New key — bootstrap new bins
+          await cloudBootstrap(apiKey);
+          buildHeader(); renderAdmin();
+          alert('✅ Cloud sync configured!\n\nShare this same HTML file with your team.\nAll users will automatically sync to the same cloud database.');
+        }
+      }catch(err){
+        alert('❌ Connection failed:\n'+err.message+'\n\nPlease check your API key and try again.');
+        updateSyncDot('offline');
+      }
+    }
+  });
+}
+
+function clearCloudSync(){
+  if(!confirm('Disconnect from cloud?\nAll local data will be kept. Other machines will continue using the cloud database.')) return;
+  _cloudReady=false;
+  if(_pollTimer){ clearInterval(_pollTimer); _pollTimer=null; }
+  localStorage.removeItem(CLOUD_CFG_KEY);
+  updateSyncDot('offline');
+  buildHeader();
+  renderAdmin();
+}
+
+async function forcePushToCloud(){
+  if(!isCloudReady()){ alert('Cloud sync is not configured.'); return; }
+  if(!confirm('Push all current local data to the cloud?\nThis will overwrite the cloud database.')) return;
+  updateSyncDot('saving');
+  try{
+    await cloudSaveState();
+    await cloudSaveUsers();
+    alert('✅ Local data pushed to cloud successfully.');
+    updateSyncDot('live');
+  }catch(err){
+    alert('❌ Push failed: '+err.message);
+    updateSyncDot('offline');
+  }
+}
+
+async function forcePullFromCloud(){
+  if(!isCloudReady()){ alert('Cloud sync is not configured.'); return; }
+  if(!confirm('Pull all data from the cloud?\nThis will overwrite your local view with the cloud state.')) return;
+  updateSyncDot('received');
+  _lastCloudTs=0; _lastEtag='';
+  await pollCloud();
+  alert('✅ Local data refreshed from cloud.');
+}
+
+
+
+
+// ══════════════════════════════════════════════════════════════
+// UTILITIES
+// ══════════════════════════════════════════════════════════════
+const STATUS_OPTIONS=['On Track','At Risk','Off Track','Pending','Not Started'];
+const MS_OPTIONS=['done','active','pending'];
+function statusClass(s){const m={'On Track':'on-track','At Risk':'at-risk','Off Track':'off-track','Pending':'pending','Not Started':'not-started'};return'status-'+(m[s]||'not-started');}
+function badgeClass(s){if(s==='On Track')return'badge-green';if(s==='At Risk')return'badge-amber';if(s==='Off Track')return'badge-red';return'badge-gray';}
+function trendColor(t){if(t==='↑'||t==='↑↑')return'col-green';if(t==='↓')return'col-amber';return'';}
+function barColorClass(c){return c==='green'?'bar-green':c==='amber'?'bar-amber':c==='blue'?'bar-blue':'bar-gray';}
+function escHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function fmtTime(iso){const d=new Date(iso);return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'});}
+function goalById(id){return S.goals.find(g=>g.id===id);}
+function kpiById(gid,kid){return goalById(gid)?.kpis?.find(k=>k.id===kid);}
+
+// ══════════════════════════════════════════════════════════════
+// EDIT BUTTON (auth-aware)
+// ══════════════════════════════════════════════════════════════
+function editBtn(fn, scope){
+  if(CM==='preview') return '';
+  if(scope==='exec'||scope==='cover'){if(!isPrivileged()) return '';}
+  else if(scope&&scope.startsWith('g')){if(!canEditGoal(scope)) return '';}
+  return `<button class="edit-btn" onclick="${fn}">✎ Edit</button>`;
+}
+
+// ══════════════════════════════════════════════════════════════
+// STATUS BADGE (auth-aware)
+// ══════════════════════════════════════════════════════════════
+function renderStatusBadge(status,goalId,field,entityId){
+  const cls=statusClass(status);
+  const eid=entityId||goalId;
+  const editable=field==='goalStatus'?canEditGoal(goalId):(field==='kpiStatus'?canEditGoal(goalId):canEditExec());
+  if(editable) return `<div class="status-wrap"><div class="status-badge ${cls} clickable" onclick="openStatusDropdown(event,'${goalId}','${field}','${eid}')">${escHtml(status)}</div></div>`;
+  return `<div class="status-wrap"><div class="status-badge ${cls}">${escHtml(status)}</div></div>`;
+}
+
+// ══════════════════════════════════════════════════════════════
+// STATUS DROPDOWN
+// ══════════════════════════════════════════════════════════════
+function openStatusDropdown(e,goalId,field,entityId){
+  e.stopPropagation();
+  let current='';
+  if(field==='goalStatus') current=goalById(goalId)?.status;
+  else if(field==='kpiStatus') current=kpiById(goalId,entityId)?.status;
+  const dd=document.getElementById('statusDropdown');
+  const inner=document.getElementById('statusDropdownInner');
+  const dc={'On Track':'green','At Risk':'amber','Off Track':'red','Pending':'gray','Not Started':'gray'};
+  inner.innerHTML=STATUS_OPTIONS.map(o=>`<div class="status-opt" onclick="setStatus('${goalId}','${field}','${entityId}','${o}')"><span class="dot dot-${dc[o]||'gray'}"></span>${o}</div>`).join('');
+  const r=e.currentTarget.getBoundingClientRect();
+  dd.style.display='block';
+  dd.style.top=(r.bottom+window.scrollY+4)+'px';
+  dd.style.left=Math.min(r.right-160,window.innerWidth-170)+'px';
+}
+function setStatus(goalId,field,entityId,newStatus){
+  const g=goalById(goalId); let old='';
+  if(field==='goalStatus'){old=g.status;g.status=newStatus;}
+  else if(field==='kpiStatus'){const k=kpiById(goalId,entityId);old=k.status;k.status=newStatus;}
+  logChange(goalId,g.name,field,entityId,[{field:'status',label:'Status',oldVal:old,newVal:newStatus}],'');
+  document.getElementById('statusDropdown').style.display='none';
+  rerenderGoal(goalId);
+  saveState();
+}
+document.addEventListener('click',()=>{ document.getElementById('statusDropdown').style.display='none'; });
+
+// ══════════════════════════════════════════════════════════════
+// KPI / RANGE BAR RENDER
+// ══════════════════════════════════════════════════════════════
+function renderKpiBar(kpi){
+  if(kpi.isRange){
+    const sc=kpi.rangeScale||20;
+    const tL=(kpi.rangeTgtLo/sc*100).toFixed(1);
+    const tW=((kpi.rangeTgtHi-kpi.rangeTgtLo)/sc*100).toFixed(1);
+    const cL=(kpi.rangeCurrLo/sc*100).toFixed(1);
+    const cW=Math.max(1,((kpi.rangeCurrHi-kpi.rangeCurrLo)/sc*100)).toFixed(1);
+    return `<div class="range-bar-outer"><div class="range-target-zone" style="left:${tL}%;width:${tW}%;"></div><div class="range-current-zone" style="left:${cL}%;width:${cW}%;background:linear-gradient(90deg,#F59E0B,#16A34A);"></div></div><div class="range-labels"><span>0</span><span style="color:var(--blue);font-weight:600;">⟵ Target: ${escHtml(kpi.target)} ⟶</span><span>${sc}%</span></div>`;
+  }
+  return `<div class="kpi-bar-wrap"><div class="kpi-bar ${barColorClass(kpi.barColor)}" style="width:${kpi.barPct||0}%"></div></div>`;
+}
+function renderMilestone(m){
+  return `<div class="ms-item ${m.status}"><div class="ms-q">${escHtml(m.q)}</div><div class="ms-text">${escHtml(m.text)}</div></div>`;
+}
+function renderTrendChart(bars,note){
+  return `<div class="chart-bars" style="height:100px;align-items:flex-end;padding-bottom:8px;">${bars.map(b=>`<div class="chart-bar-col" style="opacity:${b.opacity};"><div class="chart-bar-val" style="font-size:10px;color:${b.opacity<1?'rgba(100,116,139,0.5)':b.color};">${b.val>0?b.val+'%':'0%'}</div><div class="chart-bar-wrap"><div class="chart-bar-fill" style="height:${b.val}%;background:${b.opacity<1?'var(--border)':b.color};${b.opacity<1?'border:2px dashed #CBD5E1;':''}"></div></div><div class="chart-bar-lbl">${escHtml(b.label)}</div></div>`).join('')}</div><div style="font-size:11px;color:var(--muted);">${escHtml(note||'')}</div>`;
+}
+
+// ══════════════════════════════════════════════════════════════
+// RENDER: COVER
+// ══════════════════════════════════════════════════════════════
+function renderCover(){
+  const gs=S.goals.map(g=>{
+    const isOwned=CU&&CU.goalIds&&CU.goalIds.includes(g.id)&&g.id!=='cover';
+    return `<div class="goal-mini" onclick="showTab('${g.id}')"><div class="goal-mini-id">Goal ${g.num}${isOwned?' <span class="your-goal-badge">Yours</span>':''}</div><div class="goal-mini-name">${escHtml(g.name.length>42?g.name.slice(0,40)+'…':g.name)}</div><div class="goal-mini-badge ${badgeClass(g.status)}">${g.status==='On Track'?'🟢':g.status==='At Risk'?'🟡':'🔴'} ${escHtml(g.status)}</div></div>`;
+  }).join('');
+  const el=document.getElementById('tab-cover');
+  if(!el) return;
+  el.innerHTML=`<div class="page-wrap">
+  <div class="cover-hero">
+    <div class="cover-tag">Executive Status Report · ${escHtml(S.meta.period)}</div>
+    <h1 class="cover-h1">2026 Strategic Goals<br><span>Execution &amp; Performance Tracker</span></h1>
+    <p class="cover-desc">Monthly status update for all six strategic goals. All metrics reflect data through end of ${escHtml(S.meta.period)}.</p>
+    <div class="cover-stats">
+      <div><div class="cover-stat-num">${S.cover.goalCount}</div><div class="cover-stat-lbl">Strategic Goals</div></div>
+      <div><div class="cover-stat-num">${S.cover.kpiCount}</div><div class="cover-stat-lbl">Active KPIs</div></div>
+      <div><div class="cover-stat-num">${escHtml(S.cover.onTrackPct)}</div><div class="cover-stat-lbl">On Track</div></div>
+      <div><div class="cover-stat-num">${S.meta.period.split('—')[0].trim()}</div><div class="cover-stat-lbl">Period</div></div>
+    </div>
+  </div>
+  ${canEditExec()?`<div style="display:flex;justify-content:flex-end;margin-bottom:8px;">${editBtn("openCoverEdit()",'cover')}</div>`:''}
+  ${CM==='preview'?'<div class="readonly-banner">👁 Preview Mode — Read-only access. Sign in as Editor to make changes.</div>':''}
+  <div class="section-div"><div class="section-div-line"></div><div class="section-div-txt">All Goals At a Glance — ${escHtml(S.meta.period)}</div><div class="section-div-line"></div></div>
+  <div class="goals-overview">${gs}</div>
+  <div class="page-footer"><span>Data Operations Management · Prepared: ${escHtml(S.meta.preparedDate)}</span><span>Confidential — Executive Distribution Only</span></div>
+</div>`;
+}
+
+// ══════════════════════════════════════════════════════════════
+// RENDER: GOAL PAGE
+// ══════════════════════════════════════════════════════════════
+function renderGoalPage(gid){
+  const g=goalById(gid);
+  const el=document.getElementById('tab-'+gid);
+  if(!el) return;
+  const num=String(g.num).padStart(2,'0');
+  const canEdit=canEditGoal(gid);
+  const isOwner=CU&&CU.goalIds&&CU.goalIds.includes(gid);
+
+  const kpiRows=g.kpis.map(k=>{
+    const kpiEditable=canEditGoal(gid);
+    const autoCalcBadge=kpiEditable?`<span class="recalc-badge" title="Status, trend, and bar are auto-calculated from current vs target">⚡ Auto</span>`:'';
+    return `<div class="kpi-item"><div class="kpi-head"><div class="kpi-name">${escHtml(k.name)}</div><div class="kpi-vals"><strong>${escHtml(k.current)}</strong> &nbsp;/ Target: ${escHtml(k.target)}&nbsp;<span class="kpi-status-badge ${badgeClass(k.status)}"${kpiEditable?` onclick="openStatusDropdown(event,'${g.id}','kpiStatus','${k.id}')" style="cursor:pointer;"`:''}>${escHtml(k.status)}</span>&nbsp;<span class="${trendColor(k.trend)}" style="font-size:13px;font-weight:700;">${escHtml(k.trend)}</span>&nbsp;${autoCalcBadge}&nbsp;${kpiEditable?editBtn(`openKpiEdit('${g.id}','${k.id}')`,gid):''}</div></div>${renderKpiBar(k)}${k.note?`<div class="kpi-note">${escHtml(k.note)}</div>`:''}</div>`;
+  }).join('');
+
+  const ticketHtml=g.tickets?`<div class="card mt-18"><div class="card-header"><div class="card-title">${escHtml(g.tickets.label)}</div>${canEdit?editBtn(`openTicketEdit('${g.id}')`,gid):''}</div><div class="ticket-gauge"><div class="ticket-used" style="width:${(g.tickets.used/g.tickets.total*100).toFixed(0)}%"></div></div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);"><span>${g.tickets.used} tickets used</span><span style="color:var(--green);font-weight:700;">${g.tickets.total-g.tickets.used} remaining</span><span>${g.tickets.total} max/qtr</span></div></div>`:'';
+
+  const solutionsHtml=g.solutions?`<div class="card mt-18"><div class="card-header"><div class="card-title">Solution Pipeline</div>${canEdit?editBtn(`openSolutionsEdit('${g.id}')`,gid):''}</div>${g.solutions.map(s=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:9px 11px;background:var(--bg);border-radius:8px;margin-bottom:7px;"><span style="font-size:13px;font-weight:600;color:var(--navy);">${escHtml(s.name)}</span><span style="padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700;background:${escHtml(s.bg)};color:${escHtml(s.color)};">${escHtml(s.stage)}</span></div>`).join('')}</div>`:'';
+
+  const growthHtml=g.growth?`<div style="background:var(--bg);border-radius:8px;padding:11px;margin-top:10px;"><div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:7px;">${escHtml(g.growth.label)}</div><div style="display:flex;gap:14px;font-size:12px;"><div>📈 <strong>${g.growth.to}</strong> customers (was ${g.growth.from})</div><div>📌 <strong>+${g.growth.added}</strong> new</div></div></div>`:'';
+
+  const trendHtml=g.trendChart?`<div class="card mt-18"><div class="card-header"><div class="card-title">Progress Trend</div>${canEdit?editBtn(`openTrendEdit('${g.id}')`,gid):''}</div>${renderTrendChart(g.trendChart,g.trendNote||'')}</div>`:'';
+  const extraStatsHtml=g.extraStats?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px;">${g.extraStats.map(st=>`<div class="stat-box"><div class="stat-big col-${st.color}">${escHtml(st.val)}</div><div class="stat-lbl">${escHtml(st.lbl)}</div><div class="stat-target">${escHtml(st.target)}</div></div>`).join('')}</div>`:'';
+
+  el.innerHTML=`<div class="page-wrap">
+  ${(!canEdit&&CM==='editor'&&isEditorMode())?`<div class="readonly-banner">👁 You have read-only access to this goal. Editing is available only for the goal owner or admin.</div>`:''}
+  ${isOwner&&canEdit?`<div style="background:rgba(14,165,233,.07);border:1px solid rgba(14,165,233,.2);border-radius:8px;padding:8px 14px;font-size:12px;color:var(--blue);margin-bottom:14px;display:flex;align-items:center;gap:8px;">✎ You are the owner of this goal — full editing access granted.</div>`:''}
+  <div class="section-hdr">
+    <div class="section-num">${num}<span>GOAL</span></div>
+    <div class="section-hdr-body"><h2>${escHtml(g.name)}</h2><p>${escHtml(g.desc)}</p></div>
+    <div class="section-hdr-right">
+      <div class="owner-tag"><strong>Owner:</strong> ${escHtml(g.owner)}</div>
+      <div class="owner-tag"><strong>Pillar:</strong> ${escHtml(g.pillar)}</div>
+      ${renderStatusBadge(g.status,g.id,'goalStatus',g.id)}
+    </div>
+    ${canEdit?`<button class="section-edit-btn" onclick="openGoalHeaderEdit('${g.id}')">✎ Edit Header</button>`:''}
+    ${isPrivileged()&&canEdit?`<button class="manage-kpis-btn" onclick="openManageKpis('${g.id}')">✦ Manage KPIs</button>`:''}
+  </div>
+  <div class="two-col">
+    <div>
+      <div class="card"><div class="card-header"><div class="card-title">KPI Progress — ${escHtml(S.meta.period)}</div></div><div class="kpi-list">${kpiRows}</div></div>
+      ${trendHtml}${extraStatsHtml}${ticketHtml}
+    </div>
+    <div>
+      <div class="card"><div class="card-header"><div class="card-title">Quarterly Milestones</div>${canEdit?editBtn(`openMilestonesEdit('${g.id}')`,gid):''}</div>${g.milestones.map(m=>renderMilestone(m)).join('')}</div>
+      <div class="insight-box mt-18"><span class="insight-label">💡 Key Insight — ${escHtml(S.meta.period.split('—')[0].trim())}</span>${renderInsightBullets(g.insight)}${canEdit?`<div style="margin-top:9px;">${editBtn(`openInsightEdit('${g.id}')`,gid)}</div>`:''}</div>
+      ${solutionsHtml}
+      ${g.growth?`<div class="card mt-18"><div class="card-header"><div class="card-title">Segment Summary</div>${canEdit?editBtn(`openGrowthEdit('${g.id}')`,gid):''}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:4px;">${g.kpis.slice(0,4).map(k=>`<div class="stat-box"><div class="stat-big" style="font-size:22px;color:${k.barColor==='green'?'var(--green)':k.barColor==='amber'?'var(--amber)':'var(--blue)'};">${escHtml(k.current)}</div><div class="stat-lbl">${escHtml(k.name.length>20?k.name.slice(0,18)+'…':k.name)}</div><div class="stat-target">Target: <strong>${escHtml(k.target)}</strong></div></div>`).join('')}</div>${growthHtml}</div>`:''}
+    </div>
+  </div>
+  <div class="page-footer"><span>Goal ${g.num} · ${escHtml(g.pillar)}</span><span>${escHtml(S.meta.period)}</span></div>
+</div>`;
+}
+
+// ══════════════════════════════════════════════════════════════
+// RENDER: EXEC
+// ══════════════════════════════════════════════════════════════
+function renderExec(){
+  const ex=S.exec;
+  const canEdit=canEditExec();
+  const tableRows=S.goals.map(g=>g.kpis.slice(0,2).map((k,i)=>`<tr${i>0?' style="background:#F8FAFC;"':''}>${i===0?`<td rowspan="${Math.min(2,g.kpis.length)}" style="font-weight:700;color:var(--navy);vertical-align:middle;">Goal ${g.num}<br><span style="font-size:10px;color:var(--muted);font-weight:400;">${escHtml(g.name.split(' ').slice(0,3).join(' '))}</span></td>`:''}` +
+    `<td>${escHtml(k.name)}</td><td>${escHtml(k.target)}</td><td><strong>${escHtml(k.current)}</strong></td><td>${escHtml(k.prev)}</td><td class="${trendColor(k.trend)}">${escHtml(k.trend)}</td><td><span class="goal-mini-badge ${badgeClass(k.status)}">${escHtml(k.status)}</span></td></tr>`).join('')).join('');
+
+  const el=document.getElementById('tab-exec');
+  if(!el) return;
+  el.innerHTML=`<div class="page-wrap">
+  <div class="exec-summary">
+    <h2>Executive Overview — ${escHtml(S.meta.period)}</h2>
+    <p>${escHtml(ex.statement)}</p>
+    <div class="exec-kpi-grid">${ex.headlines.map(h=>`<div class="exec-kpi"><div class="exec-kpi-val">${escHtml(h.value)}</div><div class="exec-kpi-lbl">${escHtml(h.label)}</div><div class="exec-kpi-chg chg-${h.changeType}">${escHtml(h.change)}</div></div>`).join('')}</div>
+    ${canEdit?`<div style="margin-top:14px;">${editBtn("openExecHeadlinesEdit()",'exec')}</div>`:''}
+  </div>
+  <div class="two-col">
+    <div class="card"><div class="card-header"><div class="card-title">Conclusions &amp; Highlights</div>${canEdit?editBtn("openHighlightsEdit()",'exec'):''}</div><div style="display:flex;flex-direction:column;gap:11px;font-size:13px;line-height:1.65;">${ex.highlights.map(h=>`<div style="display:flex;gap:10px;"><span style="color:${h.type==='pos'?'var(--green)':'var(--amber)'};font-size:15px;flex-shrink:0;">${h.icon}</span><div><strong>${escHtml(h.title)}:</strong> ${escHtml(h.text)}</div></div>`).join('')}</div></div>
+    <div>
+      <div class="card" style="margin-bottom:16px;"><div class="card-header"><div class="card-title">March 2026 Action Priorities</div>${canEdit?editBtn("openActionsEdit()",'exec'):''}</div><div style="display:flex;flex-direction:column;gap:9px;">${ex.actions.map(a=>`<div style="padding:11px;background:var(--bg);border-radius:8px;border-left:3px solid var(--${a.urgency});"><div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:3px;">${escHtml(a.goal)} — ${escHtml(a.title)}</div><div style="font-size:12px;color:var(--muted);">${escHtml(a.text)}</div></div>`).join('')}</div></div>
+      <div class="insight-box"><span class="insight-label">📌 Board-Level Assessment</span>${renderInsightBullets(ex.statement)}${canEdit?`<div style="margin-top:9px;">${editBtn("openExecStatementEdit()",'exec')}</div>`:''}</div>
+    </div>
+  </div>
+  <div class="section-div"><div class="section-div-line"></div><div class="section-div-txt">Consolidated KPI View</div><div class="section-div-line"></div></div>
+  <div style="overflow-x:auto;"><table class="ms-table"><thead><tr><th>Goal</th><th>KPI</th><th>Target</th><th>Feb Value</th><th>Jan Value</th><th>Trend</th><th>Status</th></tr></thead><tbody>${tableRows}</tbody></table></div>
+  <div class="page-footer"><span>2026 Goals Tracker · Data Operations</span><span>Prepared: ${escHtml(S.meta.preparedDate)} · Confidential</span></div>
+</div>`;
+}
+
+// ══════════════════════════════════════════════════════════════
+// RENDER: TRANSACTIONS
+// ══════════════════════════════════════════════════════════════
+
+// Build a color lookup for user names → their avatar colour
+function userColorMap(){
+  const m={};
+  USERS.forEach(u=>{ m[u.name]=u.avatarColor||'#1A5FAD'; });
+  return m;
+}
+
+// Derive per-user statistics from the transaction log
+function txUserStats(){
+  const map={};
+  S.transactions.forEach(t=>{
+    const who=t.changedBy||'System';
+    if(!map[who]) map[who]={name:who,count:0,lastTs:null};
+    map[who].count++;
+    if(!map[who].lastTs||t.ts>map[who].lastTs) map[who].lastTs=t.ts;
+  });
+  return Object.values(map).sort((a,b)=>b.count-a.count);
+}
+
+function renderTransactions(filterGoal,search){
+  let txs=[...S.transactions].reverse();
+  if(filterGoal&&filterGoal!=='all') txs=txs.filter(t=>t.goalId===filterGoal);
+  if(search&&search.trim()){
+    const q=search.toLowerCase();
+    txs=txs.filter(t=>
+      t.goalName.toLowerCase().includes(q)||
+      t.entityName.toLowerCase().includes(q)||
+      (t.changedBy||'').toLowerCase().includes(q)||
+      (t.note&&t.note.toLowerCase().includes(q))||
+      t.changes.some(c=>String(c.oldVal).toLowerCase().includes(q)||String(c.newVal).toLowerCase().includes(q))
+    );
+  }
+
+  const goalOpts=S.goals.map(g=>`<option value="${g.id}">Goal ${g.num} — ${g.name.split(' ').slice(0,3).join(' ')}</option>`).join('');
+  const total=S.transactions.length;
+  const today=S.transactions.filter(t=>new Date(t.ts).toDateString()===new Date().toDateString()).length;
+  const gc={};S.transactions.forEach(t=>gc[t.goalId]=(gc[t.goalId]||0)+1);
+  const mc=Object.entries(gc).sort((a,b)=>b[1]-a[1])[0];
+
+  // Unique contributors
+  const contributors=txUserStats();
+  const colorMap=userColorMap();
+
+  // Who is currently online (other tabs / users)
+  const onlineSection=renderOnlinePills();
+
+  // Contributor cards
+  const contributorCards=contributors.length===0
+    ? '<span style="font-size:12px;color:var(--muted);">No changes recorded yet.</span>'
+    : contributors.map(u=>{
+        const col=colorMap[u.name]||'#1A5FAD';
+        return `<div style="display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--bg);border-radius:8px;">
+          <div style="width:30px;height:30px;border-radius:50%;background:${col};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:white;flex-shrink:0;">${initials(u.name)}</div>
+          <div style="flex:1;">
+            <div style="font-size:12.5px;font-weight:700;color:var(--navy);">${escHtml(u.name)}</div>
+            <div style="font-size:11px;color:var(--muted);">Last: ${u.lastTs?fmtTime(u.lastTs):'—'}</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:${col};">${u.count}</div>
+            <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;">change${u.count!==1?'s':''}</div>
+          </div>
+        </div>`;
+      }).join('');
+
+  // Recent-5 highlight strip (newest 5 transactions, regardless of filter)
+  const recent5=[...S.transactions].reverse().slice(0,5);
+  const recentStrip=recent5.length===0
+    ? '<div style="font-size:12px;color:var(--muted);padding:8px 0;">No recent activity.</div>'
+    : recent5.map(t=>{
+        const col=colorMap[t.changedBy||'']||'#1A5FAD';
+        const isNew=(Date.now()-new Date(t.ts).getTime())<120000; // < 2 min = new
+        return `<div style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);${isNew?'background:rgba(14,165,233,.04);border-radius:6px;padding:9px 8px;':''}">
+          <div style="width:26px;height:26px;border-radius:50%;background:${col};display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:white;flex-shrink:0;margin-top:2px;">${initials(t.changedBy||'?')}</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:12px;color:var(--text);"><strong>${escHtml(t.changedBy||'System')}</strong> updated <strong>${escHtml(t.entityName)}</strong> in <span class="tx-goal-tag">G${goalById(t.goalId)?.num||''}</span>${isNew?' <span class="recalc-badge">● New</span>':''}</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px;">${fmtTime(t.ts)}</div>
+            ${t.changes.slice(0,1).map(c=>`<div style="font-size:11px;color:var(--muted);margin-top:2px;">${escHtml(c.label||c.field)}: <span style="text-decoration:line-through;">${escHtml(String(c.oldVal))}</span> → <strong style="color:var(--navy);">${escHtml(String(c.newVal))}</strong></div>`).join('')}
+          </div>
+        </div>`;
+      }).join('');
+
+  // Main table rows — colour-code by user
+  const body=txs.length===0
+    ? `<tr><td colspan="6"><div class="tx-empty"><div style="font-size:40px;margin-bottom:10px;">📋</div><div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:5px;">No transactions yet</div><div style="font-size:12px;">Every change is automatically logged here with the name of the user who made it.</div></div></td></tr>`
+    : txs.map((t,i)=>{
+        const col=colorMap[t.changedBy||'']||'#94A3B8';
+        const isNew=(Date.now()-new Date(t.ts).getTime())<120000;
+        const isMe=CU&&t.changedBy===CU.name;
+        return `<tr class="${isNew?'activity-row-new':''}" style="${isMe?'background:#FAFBFF;':''}">
+          <td style="white-space:nowrap;">
+            <div style="font-size:11px;color:var(--muted);">${fmtTime(t.ts)}</div>
+            ${isNew?'<div class="recalc-badge" style="margin-top:3px;display:inline-flex;">● Just now</div>':''}
+          </td>
+          <td>
+            <div style="display:flex;align-items:center;gap:7px;">
+              <div style="width:24px;height:24px;border-radius:50%;background:${col};display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:white;flex-shrink:0;">${initials(t.changedBy||'?')}</div>
+              <div>
+                <div style="font-size:12px;font-weight:${isMe?'700':'600'};color:${isMe?'var(--blue)':'var(--text)'};">${escHtml(t.changedBy||'System')}${isMe?' <span style="font-size:10px;font-weight:400;color:var(--muted);">(you)</span>':''}</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="tx-goal-tag">G${goalById(t.goalId)?.num||''}</span><div style="font-size:11px;color:var(--muted);margin-top:2px;">${escHtml(t.goalName.split(' ').slice(0,3).join(' '))}</div></td>
+          <td style="font-size:12px;font-weight:600;color:var(--navy);">${escHtml(t.entityName)}</td>
+          <td>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              ${t.changes.map(c=>`<div>
+                <div style="font-size:10px;color:var(--muted);">${escHtml(c.label||c.field)}</div>
+                <div style="display:flex;align-items:center;gap:5px;">
+                  <span class="tx-old">${escHtml(String(c.oldVal))}</span>
+                  <span style="color:var(--muted);font-size:11px;">→</span>
+                  <span class="tx-new">${escHtml(String(c.newVal))}</span>
+                </div>
+              </div>`).join('')}
+              ${t.note?`<div class="tx-note">📝 ${escHtml(t.note)}</div>`:''}
+            </div>
+          </td>
+          <td>
+            <button onclick="revertTx('${t.id}')" style="padding:4px 9px;font-size:11px;border:1px solid var(--red);background:white;border-radius:6px;color:var(--red);cursor:pointer;font-family:'Mulish',sans-serif;" title="Revert this change">↩</button>
+          </td>
+        </tr>`;
+      }).join('');
+
+  const el=document.getElementById('tab-tx');
+  if(!el) return;
+  el.innerHTML=`<div class="page-wrap">
+  <div class="section-hdr">
+    <div class="section-num" style="background:linear-gradient(135deg,#B45309,#92400E);font-size:18px;">📋<span>LOG</span></div>
+    <div class="section-hdr-body">
+      <h2>Change Transactions Log</h2>
+      <p>All updates from all users are captured here in real time. Changes are shared across sessions instantly via browser sync.</p>
+    </div>
+    <div class="section-hdr-right">
+      <div class="owner-tag"><strong>${total}</strong> Total · <strong>${today}</strong> Today</div>
+      <div class="sync-dot sync-dot-live" style="width:9px;height:9px;" title="Live sync active"></div>
+    </div>
+  </div>
+
+  <!-- Summary stats -->
+  <div class="tx-summary-bar">
+    <div class="tx-stat"><div class="tx-stat-num">${total}</div><div class="tx-stat-lbl">Total Changes</div></div>
+    <div class="tx-stat"><div class="tx-stat-num">${today}</div><div class="tx-stat-lbl">Today</div></div>
+    <div class="tx-stat"><div class="tx-stat-num">${contributors.length}</div><div class="tx-stat-lbl">Contributors</div></div>
+    <div class="tx-stat"><div class="tx-stat-num" style="font-size:18px;">${mc?'G'+(goalById(mc[0])?.num||''):'-'}</div><div class="tx-stat-lbl">${mc?'Most Edited':'No Changes Yet'}</div></div>
+  </div>
+
+  <!-- Who's online + contributors + recent activity row -->
+  <div class="two-col" style="margin-bottom:20px;">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">👥 Currently Active Users</div>
+        <div class="sync-dot sync-dot-live" style="width:9px;height:9px;" title="Updates every 10s"></div>
+      </div>
+      <div style="margin-bottom:10px;">${onlineSection}</div>
+      ${CU?`<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);">You are signed in as <strong style="color:var(--navy);">${escHtml(CU.name)}</strong> · ${CM==='editor'?'Editor':'Preview'} mode</div>`:''}
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">🕐 Recent Activity</div></div>
+      ${recentStrip}
+    </div>
+  </div>
+
+  <!-- Contributor breakdown -->
+  <div class="card" style="margin-bottom:20px;">
+    <div class="card-header"><div class="card-title">📊 Changes by User</div></div>
+    <div style="display:flex;flex-direction:column;gap:8px;">${contributorCards}</div>
+  </div>
+
+  <!-- Full log table -->
+  <div class="card-header" style="margin-bottom:10px;">
+    <div class="card-title">Full Transaction History</div>
+  </div>
+  <div class="tx-toolbar">
+    <select class="tx-filter-select" id="txFilterGoal" onchange="rerenderTx()">
+      <option value="all">All Goals</option>
+      ${goalOpts}
+    </select>
+    <input class="tx-search" id="txSearch" type="text" placeholder="Search by user, goal, field or value…" oninput="rerenderTx()">
+    <button class="btn-export" onclick="exportTxCSV()">⬇ Export CSV</button>
+    <button class="btn-clear" onclick="clearAllTx()">🗑 Clear All</button>
+  </div>
+  <div class="tx-table-wrap">
+    <table class="tx-table">
+      <thead><tr><th>Timestamp</th><th>Changed By</th><th>Goal</th><th>Entity</th><th>Changes</th><th>↩</th></tr></thead>
+      <tbody>${body}</tbody>
+    </table>
+  </div>
+  <div class="page-footer"><span>Transaction Log · ${escHtml(S.meta.period)}</span><span>🔴 Live sync · Auto-saved to shared browser storage</span></div>
+</div>`;
+}
+function rerenderTx(){
+  const s=document.getElementById('txFilterGoal');
+  const q=document.getElementById('txSearch');
+  renderTransactions(s?s.value:'all',q?q.value:'');
+}
+
+// ══════════════════════════════════════════════════════════════
+// RENDER: ADMIN PAGE
+// ══════════════════════════════════════════════════════════════
+function renderAdmin(){
+  const el=document.getElementById('tab-admin');
+  if(!el) return;
+  const active=USERS.filter(u=>u.active!==false);
+  const roleMap={sysadmin:'Sys Admin',director:'Director',manager:'Manager'};
+  const rows=USERS.map(u=>`<tr>
+    <td><div style="display:flex;align-items:center;gap:10px;">${avatarHtml(u,32)}<div><div style="font-weight:600;font-size:13px;">${escHtml(u.name)}</div><div style="font-size:11px;color:var(--muted);">${escHtml(u.username)}</div></div></div></td>
+    <td>${roleBadgeHtml(u.role)}</td>
+    <td><div class="goal-chips">${u.role==='sysadmin'||u.role==='director'?'<span class="goal-chip" style="background:rgba(124,58,237,.1);color:var(--purple);">All Goals</span>':u.goalIds.map(g=>{const gd=goalById(g);return`<span class="goal-chip">G${gd?.num||g}</span>`;}).join('')||'<span style="font-size:11px;color:var(--muted);">None</span>'}</div></td>
+    <td style="font-size:11px;color:var(--muted);">${u.lastLogin?fmtTime(u.lastLogin):'Never'}</td>
+    <td style="font-size:11px;color:var(--muted);">${u.active===false?'<span style="color:var(--red);font-weight:700;">Disabled</span>':'<span style="color:var(--green);font-weight:700;">Active</span>'}</td>
+    <td>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="admin-action-btn btn-reset-pw" onclick="adminResetPw('${u.id}')">🔑 Reset PW</button>
+        <button class="admin-action-btn btn-edit-user" onclick="adminEditUser('${u.id}')">✎ Edit</button>
+        ${u.id!==CU.id?`<button class="admin-action-btn" style="border-color:var(--gray);color:var(--muted);background:var(--gray-bg);" onclick="adminToggleActive('${u.id}')">${u.active===false?'Enable':'Disable'}</button>`:'<span style="font-size:10px;color:var(--muted);">(You)</span>'}
+      </div>
+    </td>
+  </tr>`).join('');
+
+  const fbCfg=getCloudCfg();
+  const fbConnected=isCloudReady();
+  const fbCard=`<div class="card" style="margin-bottom:20px;border:1px solid ${fbConnected?'rgba(74,222,128,.3)':'rgba(252,211,77,.3)'};">
+    <div class="card-header">
+      <div class="card-title">${fbConnected?'☁ Cloud Storage — Active':'☁ Cloud Storage — Not Configured'}</div>
+      <div style="display:flex;gap:8px;">
+        <button class="admin-action-btn btn-edit-user" onclick="openCloudSetup()">⚙ Configure</button>
+        ${fbConnected?`
+          <button class="admin-action-btn" style="border-color:var(--blue);color:var(--blue);background:rgba(26,95,173,.07);" onclick="forcePullFromCloud()">⬇ Pull from Cloud</button>
+          <button class="admin-action-btn" style="border-color:var(--green);color:var(--green);background:var(--green-bg);" onclick="forcePushToCloud()">⬆ Push to Cloud</button>
+          <button class="admin-action-btn" style="border-color:var(--red);color:var(--red);background:var(--red-bg);" onclick="clearCloudSync()">✕ Disconnect</button>`:''}
+      </div>
+    </div>
+    ${fbConnected
+      ? `<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+          <div style="background:var(--green-bg);border-radius:8px;padding:12px;">
+            <div style="font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">✅ Connected</div>
+            <div style="font-size:11px;color:var(--text);">JSONBin.io · Auto-polling every 5s</div>
+            <div style="font-size:10px;color:var(--muted);margin-top:4px;">State bin: ${fbCfg.stateBin||'—'}</div>
+          </div>
+          <div style="background:var(--bg);border-radius:8px;padding:12px;">
+            <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">How to share</div>
+            <div style="font-size:11px;color:var(--text);line-height:1.6;">Share this same HTML file with your team. Every user who opens it will automatically connect to the same cloud database.</div>
+          </div>
+          <div style="background:var(--bg);border-radius:8px;padding:12px;">
+            <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Sync behaviour</div>
+            <div style="font-size:11px;color:var(--text);line-height:1.6;">Changes saved within 1s. Other machines receive updates within 5s. Offline saves queue until reconnected.</div>
+          </div>
+        </div>`
+      : `<div style="background:var(--amber-bg);border-radius:8px;padding:14px;">
+          <div style="font-size:12px;color:var(--amber);font-weight:700;margin-bottom:10px;">⚠ Setup required — currently saving to this browser only</div>
+          <div style="font-size:12px;color:var(--text);line-height:1.8;">
+            <strong>3-step free setup:</strong><br>
+            1. Go to <strong>jsonbin.io</strong> → Sign Up (free) → Dashboard → API Keys<br>
+            2. Click <strong>"Secret Key"</strong> → copy your key<br>
+            3. Click <strong>⚙ Configure</strong> above → paste the key → Done
+          </div>
+          <div style="font-size:11px;color:var(--muted);margin-top:8px;">Free tier: 10,000 requests/month · No credit card required · Data stored securely in your private bins</div>
+        </div>`
+    }
+  </div>`;
+
+  el.innerHTML=`<div class="page-wrap">
+  <div class="admin-hero"><h2>🛡 Administration Panel</h2><p>Manage users, roles, goal assignments, passwords, and cross-machine sync configuration.</p></div>
+  ${fbCard}
+  <div class="admin-stats">
+    <div class="admin-stat"><div class="admin-stat-num">${USERS.length}</div><div class="admin-stat-lbl">Total Users</div></div>
+    <div class="admin-stat"><div class="admin-stat-num">${USERS.filter(u=>u.active!==false).length}</div><div class="admin-stat-lbl">Active Users</div></div>
+    <div class="admin-stat"><div class="admin-stat-num">${USERS.filter(u=>u.role==='manager').length}</div><div class="admin-stat-lbl">Managers</div></div>
+    <div class="admin-stat"><div class="admin-stat-num">${USERS.filter(u=>u.role==='sysadmin'||u.role==='director').length}</div><div class="admin-stat-lbl">Admins/Directors</div></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+    <div style="font-size:14px;font-weight:700;color:var(--navy);">User Accounts</div>
+    <button class="btn-add-user" onclick="adminAddUser()">+ Add User</button>
+  </div>
+  <div class="users-table-wrap"><table class="users-table"><thead><tr><th>User</th><th>Role</th><th>Goals</th><th>Last Login</th><th>Status</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <div class="card"><div class="card-header"><div class="card-title">Role Privileges</div></div>
+    <table class="ms-table" style="font-size:12px;">
+      <thead><tr><th>Role</th><th>Read All Goals</th><th>Edit Own Goals</th><th>Edit All Goals</th><th>Executive Edit</th><th>Transactions</th><th>Admin Panel</th></tr></thead>
+      <tbody>
+        <tr><td><span class="role-badge sysadmin">🛡 Sys Admin</span></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+        <tr><td><span class="role-badge director">👔 Director</span></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td></tr>
+        <tr><td><span class="role-badge manager">📋 Manager</span></td><td>✅</td><td>✅ (own only)</td><td>❌</td><td>❌</td><td>✅</td><td>❌</td></tr>
+        <tr><td><span style="font-size:11px;color:var(--muted);">👁 Preview Mode</span></td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer"><span>Administration · ${escHtml(S.meta.period)}</span><span>System Admin: ${escHtml(CU.name)}</span></div>
+</div>`;
+}
+
+// ══════════════════════════════════════════════════════════════
+// RENDER: PROFILE PAGE
+// ══════════════════════════════════════════════════════════════
+function renderProfile(){
+  const el=document.getElementById('tab-profile');
+  if(!el||!CU) return;
+  const goalNames=CU.role==='sysadmin'||CU.role==='director'?'All Goals (privileged)':CU.goalIds.map(g=>{const gd=goalById(g);return gd?`Goal ${gd.num}: ${gd.name.split(' ').slice(0,3).join(' ')}`:'Unknown';}).join(', ')||'None assigned';
+  el.innerHTML=`<div class="page-wrap">
+  <div class="profile-hero">
+    <div class="profile-avatar-big" style="background:${CU.avatarColor||'#1A5FAD'};">${initials(CU.name)}</div>
+    <div>
+      <div class="profile-name">${escHtml(CU.name)}</div>
+      <div class="profile-meta">${roleLabelHtml(CU.role)}<span style="color:rgba(255,255,255,.35);">·</span><span style="color:rgba(255,255,255,.5);font-size:12px;">${escHtml(CU.username)}</span><span class="mode-badge ${CM==='editor'?'mode-editor':'mode-preview'}">${CM==='editor'?'✎ Editor Mode':'👁 Preview Mode'}</span></div>
+    </div>
+  </div>
+  <div class="profile-cards">
+    <div class="card"><div class="card-header"><div class="card-title">Account Details</div></div>
+      <div class="profile-info-list">
+        <div class="profile-info-row"><span class="profile-info-lbl">Full Name</span><span class="profile-info-val">${escHtml(CU.name)}</span></div>
+        <div class="profile-info-row"><span class="profile-info-lbl">Username</span><span class="profile-info-val">${escHtml(CU.username)}</span></div>
+        <div class="profile-info-row"><span class="profile-info-lbl">Role</span><span class="profile-info-val">${roleBadgeHtml(CU.role)}</span></div>
+        <div class="profile-info-row"><span class="profile-info-lbl">Goals Assigned</span><span class="profile-info-val" style="text-align:right;max-width:200px;font-size:12px;">${escHtml(goalNames)}</span></div>
+        <div class="profile-info-row"><span class="profile-info-lbl">Current Mode</span><span class="profile-info-val">${CM==='editor'?'Editor (full access)':'Preview (read-only)'}</span></div>
+        <div class="profile-info-row"><span class="profile-info-lbl">Last Login</span><span class="profile-info-val">${CU.lastLogin?fmtTime(CU.lastLogin):'—'}</span></div>
+      </div>
+    </div>
+    <div class="card"><div class="card-header"><div class="card-title">Change Password</div></div>
+      <div id="pwAlert" class="alert-box"></div>
+      <div class="pw-form">
+        <div class="field-group"><label class="field-label">Current Password</label><input class="field-input" type="password" id="pwCurrent" placeholder="Enter current password"></div>
+        <div class="field-group"><label class="field-label">New Password</label><input class="field-input" type="password" id="pwNew" placeholder="Min 6 characters" oninput="checkPwStrength()"><div class="pw-strength" id="pwStrengthBar" style="width:0;background:var(--border);"></div></div>
+        <div class="field-group"><label class="field-label">Confirm New Password</label><input class="field-input" type="password" id="pwConfirm" placeholder="Repeat new password" oninput="checkPwMatch()"><div class="pw-match" id="pwMatchMsg"></div></div>
+        <button class="btn-change-pw" onclick="doChangePassword()">🔐 Change Password</button>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer"><span>User Profile · ${escHtml(S.meta.period)}</span><span>Session: ${CM==='editor'?'Editor':'Preview'} Mode</span></div>
+</div>`;
+}
+
+function checkPwStrength(){
+  const pw=document.getElementById('pwNew')?.value||'';
+  const bar=document.getElementById('pwStrengthBar');
+  if(!bar) return;
+  let s=0;
+  if(pw.length>=6) s++;
+  if(pw.length>=10) s++;
+  if(/[A-Z]/.test(pw)&&/[0-9]/.test(pw)) s++;
+  if(/[^A-Za-z0-9]/.test(pw)) s++;
+  bar.className='pw-strength pw-strength-'+(s||1);
+}
+function checkPwMatch(){
+  const n=document.getElementById('pwNew')?.value||'';
+  const c=document.getElementById('pwConfirm')?.value||'';
+  const m=document.getElementById('pwMatchMsg');
+  if(!m) return;
+  if(!c){m.textContent='';return;}
+  m.textContent=n===c?'✓ Passwords match':'✗ Passwords do not match';
+  m.className='pw-match '+(n===c?'ok':'fail');
+}
+function doChangePassword(){
+  const cur=document.getElementById('pwCurrent')?.value;
+  const nw=document.getElementById('pwNew')?.value;
+  const cf=document.getElementById('pwConfirm')?.value;
+  const alert=document.getElementById('pwAlert');
+  if(!alert) return;
+  alert.style.display='none';
+  if(!cur||!nw||!cf){showPwAlert('error','All fields are required.');return;}
+  if(hashPw(cur)!==CU.pwHash){showPwAlert('error','Current password is incorrect.');return;}
+  if(nw.length<6){showPwAlert('error','New password must be at least 6 characters.');return;}
+  if(nw!==cf){showPwAlert('error','New passwords do not match.');return;}
+  CU.pwHash=hashPw(nw);
+  saveUsers();
+  document.getElementById('pwCurrent').value='';
+  document.getElementById('pwNew').value='';
+  document.getElementById('pwConfirm').value='';
+  document.getElementById('pwStrengthBar').style.width='0';
+  document.getElementById('pwMatchMsg').textContent='';
+  showPwAlert('success','✓ Password changed successfully!');
+}
+function showPwAlert(type,msg){
+  const alert=document.getElementById('pwAlert');
+  if(!alert) return;
+  alert.textContent=msg;
+  alert.className='alert-box alert-'+type;
+  alert.style.display='block';
+  if(type==='success') setTimeout(()=>{alert.style.display='none';},3000);
+}
+
+// ══════════════════════════════════════════════════════════════
+// ADMIN ACTIONS
+// ══════════════════════════════════════════════════════════════
+function adminResetPw(uid){
+  const u=USERS.find(u=>u.id===uid);
+  if(!u){alert('User not found.');return;}
+  openModal({
+    tag:'ADMIN',title:`Reset Password — ${u.name}`,
+    fields:[
+      {id:'newpw',label:'New Password',type:'text',value:'123456',hint:'Minimum 6 characters'},
+      {id:'confirm',label:'Confirm Password',type:'text',value:'123456'}
+    ],
+    onSave(v){
+      if(v.newpw!==v.confirm){alert('Passwords do not match.');return;}
+      if(v.newpw.length<6){alert('Password must be at least 6 characters.');return;}
+      u.pwHash=hashPw(v.newpw);
+      saveUsers();
+      renderAdmin();
+      alert(`Password for ${u.name} has been reset successfully.`);
+    }
+  });
+}
+function adminEditUser(uid){
+  const u=USERS.find(u=>u.id===uid);
+  if(!u){alert('User not found.');return;}
+  const goalOptions=['g1','g2','g3','g4','g5','g6'];
+  openModal({
+    tag:'ADMIN',title:`Edit User — ${u.name}`,
+    sections:[
+      {label:'User Info',fields:[
+        {id:'name',label:'Full Name',type:'text',value:u.name},
+        {id:'username',label:'Username',type:'text',value:u.username,hint:'e.g. firstname.lastname'},
+        {id:'role',label:'Role',type:'select',value:u.role,options:['manager','director','sysadmin']},
+      ]},
+      {label:'Goal Assignments (managers only)',fields:[
+        {id:'goalIds',label:'Assigned Goals (comma-separated IDs: g1,g2...)',type:'text',value:u.goalIds.join(','),hint:'e.g. g1,g3 — Leave blank for directors/admins'}
+      ]}
+    ],
+    onSave(v){
+      u.name=v.name||u.name;
+      u.username=v.username||u.username;
+      u.role=v.role||u.role;
+      u.goalIds=v.goalIds?v.goalIds.split(',').map(s=>s.trim()).filter(s=>goalOptions.includes(s)):[];
+      saveUsers();
+      renderAdmin();
+      buildHeader();
+    }
+  });
+}
+function adminAddUser(){
+  openModal({
+    tag:'ADMIN',title:'Add New User',
+    sections:[
+      {label:'User Info',fields:[
+        {id:'name',label:'Full Name',type:'text',value:''},
+        {id:'username',label:'Username',type:'text',value:'',hint:'e.g. firstname.lastname'},
+        {id:'role',label:'Role',type:'select',value:'manager',options:['manager','director','sysadmin']},
+        {id:'goalIds',label:'Assigned Goals (comma-separated: g1,g2...)',type:'text',value:'',hint:'Leave blank for directors/admins'},
+        {id:'password',label:'Initial Password',type:'text',value:'123456'}
+      ]}
+    ],
+    onSave(v){
+      if(!v.name||!v.username){alert('Name and username are required.');return;}
+      const goalOpts=['g1','g2','g3','g4','g5','g6'];
+      const colors=['#0EA5E9','#16A34A','#D97706','#DC2626','#7C3AED','#1A5FAD','#0369A1','#B45309'];
+      USERS.push({
+        id:'u'+(Date.now().toString(36)),
+        name:v.name,username:v.username,role:v.role,
+        goalIds:v.goalIds?v.goalIds.split(',').map(s=>s.trim()).filter(s=>goalOpts.includes(s)):[],
+        pwHash:hashPw(v.password||'123456'),
+        avatarColor:colors[USERS.length%colors.length],
+        mustChangePw:false,lastLogin:null,active:true
+      });
+      saveUsers();
+      populateLoginUsers();
+      renderAdmin();
+    }
+  });
+}
+function adminToggleActive(uid){
+  const u=USERS.find(u=>u.id===uid);
+  if(!u) return;
+  u.active=u.active===false?true:false;
+  saveUsers();
+  renderAdmin();
+}
+
+// ══════════════════════════════════════════════════════════════
+// TRANSACTION LOGGING
+// ══════════════════════════════════════════════════════════════
+function logChange(goalId,goalName,field,entityId,changes,note){
+  const tx={
+    id:uid(),ts:new Date().toISOString(),
+    goalId,goalName,entityType:field,entityId,
+    entityName:resolveEntityName(goalId,field,entityId),
+    changedBy:CU?CU.name:'System',
+    changes:changes.filter(c=>String(c.oldVal)!==String(c.newVal)),
+    note
+  };
+  if(!tx.changes.length) return;
+  S.transactions.push(tx);
+  updateTxBadge();
+  saveState();
+}
+function resolveEntityName(goalId,field,entityId){
+  if(field==='goalStatus'||field==='goalHeader') return 'Goal Header';
+  if(field==='kpiStatus'||field==='kpi'){const k=kpiById(goalId,entityId);return k?k.name:'KPI';}
+  if(field==='kpis')         return 'KPI List';
+  if(field==='milestones'||field==='milestone') return 'Milestones';
+  if(field==='insight')      return 'Key Insight';
+  if(field==='execStatement')return 'Board Statement';
+  if(field==='execHeadlines')return 'Executive Headlines';
+  if(field==='highlights')   return 'Highlights';
+  if(field==='actions')      return 'Action Priorities';
+  if(field==='tickets')      return 'Ticket Tracker';
+  if(field==='solutions')    return 'Solution Pipeline';
+  if(field==='roles')        return 'Role Breakdown';
+  if(field==='trendChart')   return 'Trend Chart';
+  if(field==='coverMeta')    return 'Cover / Meta';
+  if(field==='add')          return 'Add Operation';
+  if(field==='remove')       return 'Remove Operation';
+  if(field==='move')         return 'Reorder Operation';
+  if(field==='save')         return 'Save';
+  if(field.endsWith('_revert')) return 'Revert';
+  return entityId||field;
+}
+function updateTxBadge(){
+  const n=S.transactions.length;
+  const el=document.getElementById('headerTxCount');
+  if(el) el.textContent=`📝 ${n}`;
+}
+function revertTx(txId){
+  if(!confirm('Revert this change?')) return;
+  const tx=S.transactions.find(t=>t.id===txId);
+  if(!tx) return;
+  tx.changes.forEach(c=>{ applyFieldValue(tx.goalId,tx.entityType,tx.entityId,c.field,c.oldVal); });
+  logChange(tx.goalId,tx.goalName,tx.entityType+'_revert',tx.entityId,
+    tx.changes.map(c=>({field:c.field,label:c.label+' (reverted)',oldVal:c.newVal,newVal:c.oldVal})),'Reverted');
+  rerenderAllGoals();
+  rerenderTx();
+}
+function applyFieldValue(goalId,field,entityId,fieldKey,val){
+  if(field==='kpi'||field==='kpiStatus'){const k=kpiById(goalId,entityId);if(k)k[fieldKey]=val;}
+  else if(field==='goalHeader'||field==='goalStatus'){const g=goalById(goalId);if(g)g[fieldKey]=val;}
+}
+function clearAllTx(){
+  if(!confirm(`Clear all ${S.transactions.length} transaction records?`)) return;
+  S.transactions=[];updateTxBadge();saveState();rerenderTx();
+}
+function exportTxCSV(){
+  if(!S.transactions.length){alert('No transactions to export.');return;}
+  const rows=[['Timestamp','User','Goal','Entity','Field','Old Value','New Value','Note']];
+  S.transactions.forEach(t=>{t.changes.forEach(c=>{rows.push([fmtTime(t.ts),t.changedBy||'',t.goalName,t.entityName,c.label||c.field,String(c.oldVal),String(c.newVal),t.note||'']);});});
+  const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const b=new Blob([csv],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Transactions_2026.csv';a.click();
+}
+
+// ══════════════════════════════════════════════════════════════
+// MODAL SYSTEM
+// ══════════════════════════════════════════════════════════════
+let _MC=null;
+function openModal(cfg){
+  _MC=cfg;
+  document.getElementById('modalGoalTag').textContent=cfg.tag||'';
+  document.getElementById('modalTitle').textContent=cfg.title||'Edit';
+  document.getElementById('modalBody').innerHTML=buildModalBody(cfg.fields,cfg.sections);
+  document.getElementById('editModal').classList.add('open');
+}
+function buildModalBody(fields,sections){
+  let h='';
+  if(sections) sections.forEach(s=>{h+=`<div class="modal-section-label">${escHtml(s.label)}</div>`;h+=s.fields.map(f=>fieldHtml(f)).join('');});
+  else if(fields) h+=fields.map(f=>fieldHtml(f)).join('');
+  h+=`<div class="change-note-box"><label class="field-label" style="color:var(--amber);">📝 Change Note <span style="font-weight:400;font-size:10px;">(optional)</span></label><input class="field-input" id="modal_changeNote" type="text" placeholder="e.g. Updated after March review"></div>`;
+  return h;
+}
+function fieldHtml(f){
+  if(f.type==='select'){
+    const opts=(f.options||[]).map(o=>`<option value="${escHtml(o)}"${o===f.value?' selected':''}>${escHtml(o)}</option>`).join('');
+    return `<div class="field-group"><label class="field-label">${escHtml(f.label)}</label><select class="field-input field-select" id="modal_${f.id}">${opts}</select>${f.hint?`<div class="field-hint">${escHtml(f.hint)}</div>`:''}</div>`;
+  }
+  if(f.type==='textarea') return `<div class="field-group"><label class="field-label">${escHtml(f.label)}</label><textarea class="field-input field-textarea" id="modal_${f.id}">${escHtml(f.value||'')}</textarea>${f.hint?`<div class="field-hint">${escHtml(f.hint)}</div>`:''}</div>`;
+  if(f.type==='number') return `<div class="field-group"><label class="field-label">${escHtml(f.label)}</label><input class="field-input" id="modal_${f.id}" type="number" value="${escHtml(String(f.value||0))}" step="${f.step||0.1}" min="${f.min||0}" max="${f.max||100}">${f.hint?`<div class="field-hint">${escHtml(f.hint)}</div>`:''}</div>`;
+  return `<div class="field-group"><label class="field-label">${escHtml(f.label)}</label><input class="field-input" id="modal_${f.id}" type="text" value="${escHtml(f.value||'')}"><${f.hint?`div class="field-hint">${escHtml(f.hint)}</div>`:'/div style="display:none">'}`;
+}
+function getModalVals(){
+  const v={};document.querySelectorAll('#modalBody [id^="modal_"]').forEach(el=>{v[el.id.replace('modal_','')]=el.value;});return v;
+}
+function closeModal(){ document.getElementById('editModal').classList.remove('open');_MC=null; }
+function saveModal(){ if(!_MC?.onSave) return closeModal(); _MC.onSave(getModalVals()); closeModal(); }
+
+// ══════════════════════════════════════════════════════════════
+// DYNAMIC LIST MODAL ENGINE
+// Admin/Director: add, remove, reorder rows — instantly.
+// Managers: edit existing rows only (no add/remove).
+// Every structural change (add/remove/move) is logged
+// to the transaction log and saved to Firebase immediately.
+// ══════════════════════════════════════════════════════════════
+let _dyn = null;
+
+function dynOpen(cfg){
+  _dyn = {
+    items:     cfg.items.map(i=>({...i})),
+    schema:    cfg.schema,
+    onSave:    cfg.onSave,
+    tag:       cfg.tag,
+    title:     cfg.title,
+    gridCols:  cfg.gridCols||1,
+    addLabel:  cfg.addLabel||'Add Item',
+    minItems:  cfg.minItems||0,
+    rowLabel:  cfg.rowLabel||'Item',
+    goalId:    cfg.goalId||'exec',
+    goalName:  cfg.goalName||cfg.tag||'',
+    fieldType: cfg.fieldType||cfg.tag||'generic',
+    _snapshot: JSON.stringify(cfg.items)   // original for diff
+  };
+  _MC = { isDynamic: true };
+  document.getElementById('modalGoalTag').textContent = cfg.tag||'';
+  document.getElementById('modalTitle').innerHTML =
+    escHtml(cfg.title) + (isPrivileged()
+      ? `<span class="modal-priv-badge">✦ Add/Remove enabled</span>` : '');
+  document.getElementById('editModal').classList.add('open');
+  dynRender();
+}
+
+// ── Flush all current DOM field values into _dyn.items (before any mutation)
+function dynFlush(){
+  if(!_dyn) return;
+  document.querySelectorAll('#modalBody [id^="dyn_"]').forEach(el=>{
+    const parts = el.id.split('_');
+    if(parts.length < 3) return;
+    const rowIdx = parseInt(parts[1]);
+    const key    = parts.slice(2).join('_');
+    if(_dyn.items[rowIdx] !== undefined) _dyn.items[rowIdx][key] = el.value;
+  });
+}
+
+function dynRender(){
+  if(!_dyn) return;
+  const d = _dyn;
+  const canAR = isPrivileged();
+  let html = '<div class="dyn-list-wrap">';
+
+  if(!d.items.length){
+    html += `<div class="dyn-empty">No items yet.${canAR?' Click <strong>+ '+escHtml(d.addLabel)+'</strong> below to add one.':''}</div>`;
+  } else {
+    d.items.forEach((item, i)=>{
+      const colClass = d.gridCols>=3?'cols-3':d.gridCols===2?'cols-2':'';
+      const canRemove = canAR && d.items.length > d.minItems;
+      const canUp     = canAR && i > 0;
+      const canDown   = canAR && i < d.items.length-1;
+      html += `<div class="dyn-row" id="drow-${i}">
+        <div class="dyn-row-header">
+          <span class="dyn-row-label">${escHtml(d.rowLabel)} ${i+1}</span>
+          <div class="dyn-row-actions">
+            ${canUp   ? `<button class="btn-dyn-move" type="button" onclick="dynMove(${i},-1)" title="Move up">↑</button>` : ''}
+            ${canDown ? `<button class="btn-dyn-move" type="button" onclick="dynMove(${i},1)"  title="Move down">↓</button>` : ''}
+            ${canRemove ? `<button class="btn-dyn-remove" type="button" onclick="dynRemove(${i})">✕ Remove</button>` : ''}
+          </div>
+        </div>
+        <div class="dyn-row-fields ${colClass}">
+          ${d.schema.map(f=>dynFieldHtml(f, item[f.key], i)).join('')}
+        </div>
+      </div>`;
+    });
+  }
+
+  html += '</div>';
+  if(canAR){
+    html += `<button class="dyn-add-row" type="button" style="margin-top:10px;" onclick="dynAdd()">+ ${escHtml(d.addLabel)}</button>`;
+  }
+  const prevNote = document.getElementById('modal_changeNote')?.value||'';
+  html += `<div class="change-note-box" style="margin-top:14px;">
+    <label class="field-label" style="color:var(--amber);">📝 Change Note <span style="font-weight:400;font-size:10px;">(optional — logged with every save)</span></label>
+    <input class="field-input" id="modal_changeNote" type="text" placeholder="e.g. Updated after March review meeting" value="${escHtml(prevNote)}">
+  </div>`;
+
+  document.getElementById('modalBody').innerHTML = html;
+}
+
+function dynFieldHtml(f, val, rowIdx){
+  const id = `dyn_${rowIdx}_${f.key}`;
+  const v  = (val !== undefined && val !== null) ? val : (f.default !== undefined ? f.default : '');
+  if(f.type==='select'){
+    const opts=(f.options||[]).map(o=>`<option value="${escHtml(o)}"${String(o)===String(v)?' selected':''}>${escHtml(o)}</option>`).join('');
+    return `<div class="field-group" style="margin-bottom:0;"><label class="field-label">${escHtml(f.label)}</label><select class="field-input field-select" id="${id}" onchange="dynSync(${rowIdx},'${f.key}',this.value)">${opts}</select></div>`;
+  }
+  if(f.type==='textarea'){
+    return `<div class="field-group" style="margin-bottom:0;"><label class="field-label">${escHtml(f.label)}</label><textarea class="field-input field-textarea" style="min-height:60px;" id="${id}" oninput="dynSync(${rowIdx},'${f.key}',this.value)">${escHtml(String(v))}</textarea></div>`;
+  }
+  if(f.type==='number'){
+    return `<div class="field-group" style="margin-bottom:0;"><label class="field-label">${escHtml(f.label)}</label><input class="field-input" id="${id}" type="number" value="${escHtml(String(v))}" step="${f.step||1}" min="${f.min||0}" max="${f.max||9999}" oninput="dynSync(${rowIdx},'${f.key}',this.value)"></div>`;
+  }
+  return `<div class="field-group" style="margin-bottom:0;"><label class="field-label">${escHtml(f.label)}</label><input class="field-input" id="${id}" type="text" value="${escHtml(String(v))}" oninput="dynSync(${rowIdx},'${f.key}',this.value)"></div>`;
+}
+
+function dynSync(rowIdx, key, val){
+  if(_dyn && _dyn.items[rowIdx] !== undefined) _dyn.items[rowIdx][key] = val;
+}
+
+// ── Add: flush current values, append blank row, re-render, log
+function dynAdd(){
+  if(!_dyn) return;
+  dynFlush();                           // save current field values first
+  const blank = {};
+  _dyn.schema.forEach(f=>{ blank[f.key] = f.default !== undefined ? String(f.default) : ''; });
+  _dyn.items.push(blank);
+
+  // Log the add action immediately
+  const note = document.getElementById('modal_changeNote')?.value||'';
+  logChangeDirect(_dyn.goalId, _dyn.goalName, _dyn.fieldType, 'add', [
+    { field:'add', label:`Added ${_dyn.rowLabel}`,
+      oldVal: _dyn.items.length-1, newVal: _dyn.items.length }
+  ], note||`Added new ${_dyn.rowLabel}`);
+
+  dynRender();
+}
+
+// ── Remove: flush, splice immediately, re-render, log — NO confirm dialog
+function dynRemove(i){
+  if(!_dyn) return;
+  if(_dyn.items.length <= _dyn.minItems){
+    showInlineAlert(`Minimum ${_dyn.minItems} item(s) required — cannot remove.`);
+    return;
+  }
+  dynFlush();                           // save current field values first
+
+  // Capture what's being removed for the log
+  const removed   = _dyn.items[i];
+  const labelKey  = _dyn.schema[0]?.key;
+  const removedLabel = labelKey && removed[labelKey]
+    ? String(removed[labelKey]).slice(0,60) : `${_dyn.rowLabel} ${i+1}`;
+
+  _dyn.items.splice(i, 1);             // instant removal
+
+  // Log immediately
+  const note = document.getElementById('modal_changeNote')?.value||'';
+  logChangeDirect(_dyn.goalId, _dyn.goalName, _dyn.fieldType, 'remove', [
+    { field:'remove', label:`Removed ${_dyn.rowLabel}`,
+      oldVal: removedLabel, newVal:'(removed)' }
+  ], note||`Removed ${_dyn.rowLabel}: "${removedLabel}"`);
+
+  dynRender();                          // re-render without the removed row
+}
+
+// ── Move: flush, swap, re-render, log
+function dynMove(i, dir){
+  if(!_dyn) return;
+  dynFlush();
+  const j = i + dir;
+  if(j<0||j>=_dyn.items.length) return;
+  [_dyn.items[i], _dyn.items[j]] = [_dyn.items[j], _dyn.items[i]];
+
+  const labelKey = _dyn.schema[0]?.key;
+  const movedLabel = labelKey && _dyn.items[j][labelKey] ? String(_dyn.items[j][labelKey]).slice(0,40) : `${_dyn.rowLabel} ${i+1}`;
+  logChangeDirect(_dyn.goalId, _dyn.goalName, _dyn.fieldType, 'move', [
+    { field:'move', label:`Moved ${_dyn.rowLabel}`,
+      oldVal:`Position ${i+1}`, newVal:`Position ${j+1}` }
+  ], `Reordered: "${movedLabel}"`);
+
+  dynRender();
+}
+
+// ── logChangeDirect: log without requiring a save — fires immediately to Firebase
+function logChangeDirect(goalId, goalName, field, entityId, changes, note){
+  const tx = {
+    id: uid(), ts: new Date().toISOString(),
+    goalId, goalName,
+    entityType: field, entityId,
+    entityName: resolveEntityName(goalId, field, entityId)||field,
+    changedBy: CU ? CU.name : 'System',
+    changes: changes.filter(c=>String(c.oldVal)!==String(c.newVal)),
+    note: note||''
+  };
+  if(!tx.changes.length) return;
+  S.transactions.push(tx);
+  updateTxBadge();
+  // Push transaction to Firebase immediately (other machines see it at once)
+  saveState();
+}
+
+// ── Show a non-blocking inline alert inside the modal
+function showInlineAlert(msg){
+  let a = document.getElementById('dynAlert');
+  if(!a){
+    a = document.createElement('div');
+    a.id = 'dynAlert';
+    a.style.cssText = 'background:var(--amber-bg);border:1px solid var(--amber);border-radius:8px;padding:9px 14px;font-size:12.5px;color:var(--amber);margin-bottom:10px;';
+    document.getElementById('modalBody').prepend(a);
+  }
+  a.textContent = msg;
+  a.style.display='block';
+  setTimeout(()=>{ if(a) a.style.display='none'; }, 3000);
+}
+
+// Override saveModal to handle dynamic modals
+function saveModal(){
+  if(_MC && _MC.isDynamic && _dyn){
+    dynFlush();                          // final flush of all field values
+    const note = document.getElementById('modal_changeNote')?.value||'';
+
+    // Diff original snapshot vs current items for the log
+    let origItems;
+    try{ origItems = JSON.parse(_dyn._snapshot); }catch(e){ origItems=[]; }
+    const changes = [];
+    _dyn.items.forEach((item,i)=>{
+      const orig = origItems[i];
+      if(!orig){ changes.push({field:`item_${i}`,label:`${_dyn.rowLabel} ${i+1}`,oldVal:'(new)',newVal:JSON.stringify(item)}); return; }
+      _dyn.schema.forEach(f=>{
+        const ov=String(orig[f.key]??''), nv=String(item[f.key]??'');
+        if(ov!==nv) changes.push({field:`${i}_${f.key}`,label:`${_dyn.rowLabel} ${i+1} – ${f.label}`,oldVal:ov,newVal:nv});
+      });
+    });
+    if(origItems.length !== _dyn.items.length)
+      changes.push({field:'count',label:'Item Count',oldVal:origItems.length,newVal:_dyn.items.length});
+
+    _dyn.onSave([..._dyn.items], note);   // apply to state
+
+    if(changes.length){
+      logChangeDirect(_dyn.goalId, _dyn.goalName, _dyn.fieldType, 'save', changes, note);
+    }
+    closeModal();
+    return;
+  }
+  if(!_MC?.onSave) return closeModal();
+  _MC.onSave(getModalVals());
+  closeModal();
+}
+
+// ══════════════════════════════════════════════════════════════
+// EDIT ACTIONS — multi-item functions use dynamic list modal
+// ══════════════════════════════════════════════════════════════
+function openCoverEdit(){
+  openModal({tag:'COVER',title:'Edit Cover & Meta',fields:[
+    {id:'period',label:'Reporting Period',type:'text',value:S.meta.period},
+    {id:'preparedDate',label:'Prepared Date',type:'text',value:S.meta.preparedDate},
+    {id:'kpiCount',label:'Total KPI Count',type:'number',value:S.cover.kpiCount,min:1,max:100,step:1},
+    {id:'onTrackPct',label:'On Track Display Value',type:'text',value:S.cover.onTrackPct}
+  ],onSave(v){
+    const o={...S.meta,...S.cover};
+    S.meta.period=v.period; S.meta.preparedDate=v.preparedDate;
+    S.cover.kpiCount=parseInt(v.kpiCount)||S.cover.kpiCount; S.cover.onTrackPct=v.onTrackPct;
+    logChange('cover','Cover','coverMeta','cover',[{field:'period',label:'Period',oldVal:o.period,newVal:v.period}],v.changeNote||'');
+    rerenderAllGoals(); buildHeader(); saveState();
+  }});
+}
+
+function openGoalHeaderEdit(gid){
+  const g=goalById(gid);
+  openModal({tag:`GOAL ${g.num}`,title:'Edit Goal Header',fields:[
+    {id:'name',label:'Goal Name',type:'text',value:g.name},
+    {id:'owner',label:'Owner',type:'text',value:g.owner},
+    {id:'pillar',label:'Strategic Pillar',type:'text',value:g.pillar},
+    {id:'status',label:'Status',type:'select',value:g.status,options:STATUS_OPTIONS},
+    {id:'desc',label:'Description',type:'textarea',value:g.desc}
+  ],onSave(v){
+    const chg=[{field:'name',label:'Name',oldVal:g.name,newVal:v.name},{field:'owner',label:'Owner',oldVal:g.owner,newVal:v.owner},{field:'status',label:'Status',oldVal:g.status,newVal:v.status}];
+    g.name=v.name; g.owner=v.owner; g.pillar=v.pillar; g.status=v.status; g.desc=v.desc;
+    logChange(gid,g.name,'goalHeader',gid,chg,v.changeNote||''); rerenderGoal(gid); saveState();
+  }});
+}
+
+function openKpiEdit(gid,kid){
+  const g=goalById(gid); const k=kpiById(gid,kid);
+  const fields=[
+    {id:'name',label:'KPI Name',type:'text',value:k.name},
+    {id:'current',label:'Current Value',type:'text',value:k.current,hint:'e.g. 1.4% or 10% or 207/230'},
+    {id:'target',label:'Target',type:'text',value:k.target},
+    {id:'prev',label:'Previous Month',type:'text',value:k.prev},
+    {id:'trend',label:'Trend',type:'select',value:k.trend,options:['↑↑','↑','→','↓','↓↓','—']},
+    {id:'status',label:'Status',type:'select',value:k.status,options:STATUS_OPTIONS},
+    {id:'note',label:'Notes',type:'textarea',value:k.note||''}
+  ];
+  if(k.isRange) fields.splice(2,0,
+    {id:'rangeCurrLo',label:'Current Low (numeric)',type:'number',value:k.rangeCurrLo,step:0.1},
+    {id:'rangeCurrHi',label:'Current High (numeric)',type:'number',value:k.rangeCurrHi,step:0.1},
+    {id:'rangeTgtLo',label:'Target Low',type:'number',value:k.rangeTgtLo,step:0.1},
+    {id:'rangeTgtHi',label:'Target High',type:'number',value:k.rangeTgtHi,step:0.1});
+  else fields.splice(2,0,
+    {id:'barPct',label:'Bar Fill % (auto-calculated)',type:'number',value:k.barPct,min:0,max:100,step:0.5,hint:'💡 Auto-recalculated from Current ÷ Target on save'},
+    {id:'barColor',label:'Bar Color (auto-calculated)',type:'select',value:k.barColor||'blue',options:['green','amber','blue','gray'],hint:'💡 Auto-set based on % of target achieved'});
+  openModal({tag:`G${g.num} KPI`,title:`Edit: ${k.name}`,fields,onSave(v){
+    const oldCurrent=k.current;
+    const chg=[{field:'current',label:'Current Value',oldVal:k.current,newVal:v.current},{field:'target',label:'Target',oldVal:k.target,newVal:v.target},{field:'status',label:'Status',oldVal:k.status,newVal:v.status},{field:'trend',label:'Trend',oldVal:k.trend,newVal:v.trend},{field:'note',label:'Notes',oldVal:k.note,newVal:v.note}];
+    k.name=v.name; k.current=v.current; k.target=v.target; k.prev=v.prev; k.trend=v.trend; k.status=v.status; k.note=v.note;
+    if(k.isRange){k.rangeCurrLo=parseFloat(v.rangeCurrLo)||k.rangeCurrLo;k.rangeCurrHi=parseFloat(v.rangeCurrHi)||k.rangeCurrHi;k.rangeTgtLo=parseFloat(v.rangeTgtLo)||k.rangeTgtLo;k.rangeTgtHi=parseFloat(v.rangeTgtHi)||k.rangeTgtHi;}
+    else{k.barPct=parseFloat(v.barPct)||0;k.barColor=v.barColor||k.barColor;}
+    const preStatus=k.status, preTrend=k.trend, preBarPct=k.barPct, preBarColor=k.barColor;
+    autoRecalc(k, oldCurrent); rollupGoalStatus(gid);
+    if(k.status!==preStatus) chg.push({field:'status',label:'Status (auto-recalc)',oldVal:preStatus,newVal:k.status});
+    if(k.trend!==preTrend) chg.push({field:'trend',label:'Trend (auto-recalc)',oldVal:preTrend,newVal:k.trend});
+    if(Math.abs((k.barPct||0)-(preBarPct||0))>0.5) chg.push({field:'barPct',label:'Bar % (auto-recalc)',oldVal:preBarPct,newVal:Math.round(k.barPct)});
+    if(k.barColor!==preBarColor) chg.push({field:'barColor',label:'Color (auto-recalc)',oldVal:preBarColor,newVal:k.barColor});
+    logChange(gid,g.name,'kpi',kid,chg,v.changeNote||'');
+    rerenderGoal(gid); saveState();
+    setTimeout(()=>{
+      const el=document.getElementById('tab-'+gid);
+      if(el) el.querySelectorAll('.kpi-item').forEach(e=>e.classList.add('recalc-flash'));
+      setTimeout(()=>{ if(el) el.querySelectorAll('.kpi-item').forEach(e=>e.classList.remove('recalc-flash')); },900);
+    },100);
+  }});
+}
+
+// ── Manage KPIs (add/remove whole KPI rows) — admin/director only
+function openManageKpis(gid){
+  const g=goalById(gid);
+  dynOpen({
+    tag:`GOAL ${g.num}`, goalId:gid, goalName:g.name, fieldType:'kpis',
+    title:'Manage KPIs', rowLabel:'KPI', addLabel:'Add KPI', minItems:1, gridCols:2,
+    items: g.kpis.map(k=>({
+      id:k.id, name:k.name, current:k.current, target:k.target,
+      prev:k.prev||'—', status:k.status, trend:k.trend,
+      note:k.note||'', barColor:k.barColor||'blue',
+      isRange:k.isRange?'yes':'no'
+    })),
+    schema:[
+      {key:'name',  label:'KPI Name',     type:'text',   default:'New KPI'},
+      {key:'current',label:'Current Value',type:'text',   default:'0%'},
+      {key:'target', label:'Target',       type:'text',   default:'100%'},
+      {key:'prev',   label:'Previous',     type:'text',   default:'—'},
+      {key:'status', label:'Status',       type:'select', options:STATUS_OPTIONS, default:'On Track'},
+      {key:'trend',  label:'Trend',        type:'select', options:['↑↑','↑','→','↓','↓↓','—'], default:'→'},
+      {key:'barColor',label:'Bar Color',   type:'select', options:['green','amber','blue','gray'], default:'blue'},
+      {key:'note',   label:'Notes',        type:'textarea',default:''}
+    ],
+    onSave(items, note){
+      const oldCount=g.kpis.length;
+      const chg=[];
+      // Map back: match by id if present, else create new
+      const newKpis = items.map(item=>{
+        const existing = item.id ? g.kpis.find(k=>k.id===item.id) : null;
+        const kpi = existing ? {...existing} : {id:'k'+uid(), isRange:false, barPct:0};
+        kpi.name=item.name; kpi.current=item.current; kpi.target=item.target;
+        kpi.prev=item.prev; kpi.status=item.status; kpi.trend=item.trend;
+        kpi.barColor=item.barColor; kpi.note=item.note;
+        kpi.isRange = item.isRange==='yes';
+        autoRecalc(kpi, kpi.prev);
+        return kpi;
+      });
+      chg.push({field:'kpiCount',label:'KPI Count',oldVal:oldCount,newVal:newKpis.length});
+      g.kpis=newKpis;
+      rollupGoalStatus(gid);
+      logChange(gid,g.name,'kpis',gid,chg,note);
+      rerenderGoal(gid); saveState();
+    }
+  });
+}
+
+// ── Milestones
+function openMilestonesEdit(gid){
+  const g=goalById(gid);
+  dynOpen({
+    tag:`GOAL ${g.num}`, goalId:gid, goalName:g.name, fieldType:'milestones',
+    title:'Edit Milestones', rowLabel:'Milestone', addLabel:'Add Milestone', minItems:1, gridCols:2,
+    items: g.milestones.map(m=>({id:m.id,q:m.q,text:m.text,status:m.status})),
+    schema:[
+      {key:'q',     label:'Quarter / Label', type:'text',   default:'Q?'},
+      {key:'status',label:'Status',          type:'select', options:MS_OPTIONS, default:'pending'},
+      {key:'text',  label:'Description',     type:'textarea',default:'New milestone'}
+    ],
+    onSave(items, note){
+      const chg=[];
+      const oldTexts=g.milestones.map(m=>m.text).join('|');
+      g.milestones = items.map((item,i)=>({
+        id: item.id||'m'+uid(), q:item.q, text:item.text, status:item.status
+      }));
+      const newTexts=g.milestones.map(m=>m.text).join('|');
+      if(oldTexts!==newTexts) chg.push({field:'milestones',label:'Milestones',oldVal:oldTexts,newVal:newTexts});
+      logChange(gid,g.name,'milestone',gid,chg,note);
+      rerenderGoal(gid); saveState();
+    }
+  });
+}
+
+function openInsightEdit(gid){
+  const g=goalById(gid);
+  openModal({tag:`GOAL ${g.num}`,title:'Edit Key Insight',fields:[
+    {id:'insight',label:'Insight Bullets',type:'textarea',value:g.insight,hint:'Each sentence on a new line = one bullet. Sentences ending with ". Capital" auto-split.'}
+  ],onSave(v){
+    const o=g.insight; g.insight=v.insight;
+    logChange(gid,g.name,'insight',gid,[{field:'insight',label:'Insight',oldVal:o,newVal:v.insight}],v.changeNote||'');
+    rerenderGoal(gid); saveState();
+  }});
+}
+
+function openTicketEdit(gid){
+  const g=goalById(gid); const t=g.tickets;
+  openModal({tag:`GOAL ${g.num}`,title:'Edit Tickets',fields:[
+    {id:'label',label:'Label',type:'text',value:t.label},
+    {id:'used',label:'Tickets Used',type:'number',value:t.used,min:0,max:100,step:1},
+    {id:'prevUsed',label:'Used Previous Month',type:'number',value:t.prevUsed,min:0,max:100,step:1},
+    {id:'total',label:'Max Per Quarter',type:'number',value:t.total,min:1,max:200,step:1}
+  ],onSave(v){
+    const chg=[{field:'used',label:'Used',oldVal:t.used,newVal:parseInt(v.used)}];
+    t.used=parseInt(v.used)||t.used; t.prevUsed=parseInt(v.prevUsed)||t.prevUsed;
+    t.total=parseInt(v.total)||t.total; t.label=v.label||t.label;
+    logChange(gid,g.name,'tickets',gid,chg,v.changeNote||''); rerenderGoal(gid); saveState();
+  }});
+}
+
+// ── Solution Pipeline
+function openSolutionsEdit(gid){
+  const g=goalById(gid);
+  const STAGE_OPTS=['Concept','Design','Development','Testing','Deployment','Released'];
+  dynOpen({
+    tag:`GOAL ${g.num}`, goalId:gid, goalName:g.name, fieldType:'solutions',
+    title:'Edit Solution Pipeline', rowLabel:'Solution', addLabel:'Add Solution', minItems:0, gridCols:2,
+    items: g.solutions.map(s=>({name:s.name,stage:s.stage})),
+    schema:[
+      {key:'name', label:'Solution Name', type:'text',   default:'New Solution'},
+      {key:'stage',label:'Stage',         type:'select', options:STAGE_OPTS, default:'Concept'}
+    ],
+    onSave(items, note){
+      const stageColors={Deployment:{color:'#16A34A',bg:'#DCFCE7'},Design:{color:'#1A5FAD',bg:'#DBEAFE'},Testing:{color:'#7C3AED',bg:'#EDE9FE'},Development:{color:'#D97706',bg:'#FEF3C7'},Released:{color:'#0EA5E9',bg:'#E0F2FE'},Concept:{color:'#94A3B8',bg:'#F1F5F9'}};
+      const chg=[{field:'count',label:'Solution Count',oldVal:g.solutions.length,newVal:items.length}];
+      g.solutions = items.map(item=>{
+        const sc=stageColors[item.stage]||{color:'#94A3B8',bg:'#F1F5F9'};
+        return {name:item.name, stage:item.stage, color:sc.color, bg:sc.bg};
+      });
+      logChange(gid,g.name,'solutions',gid,chg,note);
+      rerenderGoal(gid); saveState();
+    }
+  });
+}
+
+// ── AI Role Breakdown
+function openRolesEdit(gid){
+  const g=goalById(gid);
+  dynOpen({
+    tag:`GOAL ${g.num}`, goalId:gid, goalName:g.name, fieldType:'roles',
+    title:'Edit AI Role Breakdown', rowLabel:'Role', addLabel:'Add Role', minItems:1, gridCols:2,
+    items: g.roles.map(r=>({role:r.role, count:String(r.count), color:r.color})),
+    schema:[
+      {key:'role',  label:'Role Name',       type:'text',   default:'New Role'},
+      {key:'count', label:'Employee Count',   type:'number', default:'0', min:0, max:500, step:1},
+      {key:'color', label:'Bar Color (hex)',  type:'text',   default:'#1A5FAD'}
+    ],
+    onSave(items, note){
+      const chg=[{field:'roleCount',label:'Role Count',oldVal:g.roles.length,newVal:items.length}];
+      const total=items.reduce((a,r)=>a+parseInt(r.count||0),0)||1;
+      g.roles = items.map(item=>({
+        role:item.role, count:parseInt(item.count)||0,
+        pct:Math.round(parseInt(item.count||0)/total*100),
+        color:item.color||'#1A5FAD'
+      }));
+      g.totalRoles = total;
+      logChange(gid,g.name,'roles',gid,chg,note);
+      rerenderGoal(gid); saveState();
+    }
+  });
+}
+
+function openGrowthEdit(gid){
+  const g=goalById(gid);
+  openModal({tag:`GOAL ${g.num}`,title:'Edit Customer Growth',fields:[
+    {id:'from',label:'Previous Count',type:'number',value:g.growth.from,step:1},
+    {id:'to',label:'Current Count',type:'number',value:g.growth.to,step:1},
+    {id:'added',label:'New Additions',type:'number',value:g.growth.added,step:1}
+  ],onSave(v){
+    const chg=[{field:'to',label:'Current Count',oldVal:g.growth.to,newVal:parseInt(v.to)}];
+    g.growth.from=parseInt(v.from)||g.growth.from; g.growth.to=parseInt(v.to)||g.growth.to; g.growth.added=parseInt(v.added)||g.growth.added;
+    logChange(gid,g.name,'growth',gid,chg,v.changeNote||''); rerenderGoal(gid); saveState();
+  }});
+}
+
+// ── Trend Chart
+function openTrendEdit(gid){
+  const g=goalById(gid);
+  dynOpen({
+    tag:`GOAL ${g.num}`, goalId:gid, goalName:g.name, fieldType:'trendChart',
+    title:'Edit Trend Chart', rowLabel:'Bar', addLabel:'Add Bar', minItems:1, gridCols:3,
+    items: [
+      ...g.trendChart.map(b=>({label:b.label, val:String(b.val), color:b.color, opacity:String(b.opacity)})),
+      {label:'__note__', val:g.trendNote||'', color:'', opacity:''}
+    ],
+    schema:[
+      {key:'label',  label:'Label',      type:'text',   default:'New'},
+      {key:'val',    label:'Height %',   type:'number', default:'50', min:0, max:100, step:1},
+      {key:'color',  label:'Bar Color',  type:'text',   default:'#1A5FAD'},
+      {key:'opacity',label:'Opacity',    type:'number', default:'1', min:0, max:1, step:0.05}
+    ],
+    onSave(items, note){
+      // Last item is the chart note
+      const noteRow = items.find(i=>i.label==='__note__');
+      const bars = items.filter(i=>i.label!=='__note__');
+      const chg=[];
+      const oldCount=g.trendChart.length;
+      g.trendChart = bars.map(b=>({
+        label:b.label, val:parseInt(b.val)||0,
+        color:b.color||'#1A5FAD', opacity:parseFloat(b.opacity)||1
+      }));
+      g.trendNote = noteRow ? noteRow.val : g.trendNote;
+      if(bars.length!==oldCount) chg.push({field:'barCount',label:'Bar Count',oldVal:oldCount,newVal:bars.length});
+      logChange(gid,g.name,'trendChart',gid,chg,note);
+      rerenderGoal(gid); saveState();
+    }
+  });
+}
+
+// ── Executive Headlines
+function openExecHeadlinesEdit(){
+  dynOpen({
+    tag:'EXEC', goalId:'exec', goalName:'Executive', fieldType:'execHeadlines',
+    title:'Edit Executive Headlines', rowLabel:'Headline', addLabel:'Add Headline', minItems:1, gridCols:2,
+    items: S.exec.headlines.map(h=>({id:h.id,label:h.label,value:h.value,change:h.change,changeType:h.changeType})),
+    schema:[
+      {key:'label',      label:'Label',        type:'text',   default:'New KPI'},
+      {key:'value',      label:'Value',         type:'text',   default:'—'},
+      {key:'change',     label:'Indicator',     type:'text',   default:'→'},
+      {key:'changeType', label:'Color',         type:'select', options:['pos','neu','neg'], default:'neu'}
+    ],
+    onSave(items, note){
+      const chg=[{field:'count',label:'Headline Count',oldVal:S.exec.headlines.length,newVal:items.length}];
+      S.exec.headlines = items.map((item,i)=>({
+        id:item.id||'eh'+i, label:item.label, value:item.value,
+        change:item.change, changeType:item.changeType
+      }));
+      logChange('exec','Executive','execHeadlines','headlines',chg,note);
+      renderExec(); saveState();
+    }
+  });
+}
+
+function openExecStatementEdit(){
+  openModal({tag:'EXEC',title:'Edit Board Statement',fields:[
+    {id:'statement',label:'Statement',type:'textarea',value:S.exec.statement}
+  ],onSave(v){
+    const o=S.exec.statement; S.exec.statement=v.statement;
+    logChange('exec','Executive','execStatement','statement',[{field:'statement',label:'Statement',oldVal:o,newVal:v.statement}],v.changeNote||'');
+    renderExec(); saveState();
+  }});
+}
+
+// ── Exec Highlights
+function openHighlightsEdit(){
+  dynOpen({
+    tag:'EXEC', goalId:'exec', goalName:'Executive', fieldType:'highlights',
+    title:'Edit Highlights', rowLabel:'Highlight', addLabel:'Add Highlight', minItems:1, gridCols:1,
+    items: S.exec.highlights.map(h=>({id:h.id,title:h.title,text:h.text,type:h.type})),
+    schema:[
+      {key:'title',label:'Title',type:'text',    default:'New Highlight'},
+      {key:'type', label:'Type', type:'select',  options:['pos','amber','neg'], default:'pos'},
+      {key:'text', label:'Text', type:'textarea',default:''}
+    ],
+    onSave(items, note){
+      const chg=[{field:'count',label:'Highlight Count',oldVal:S.exec.highlights.length,newVal:items.length}];
+      S.exec.highlights = items.map((item,i)=>({
+        id:item.id||'hl'+i, icon:item.type==='pos'?'✓':'◐',
+        type:item.type, title:item.title, text:item.text
+      }));
+      logChange('exec','Executive','highlights','hl',chg,note);
+      renderExec(); saveState();
+    }
+  });
+}
+
+// ── Action Priorities
+function openActionsEdit(){
+  dynOpen({
+    tag:'EXEC', goalId:'exec', goalName:'Executive', fieldType:'actions',
+    title:'Edit Action Priorities', rowLabel:'Action', addLabel:'Add Action', minItems:1, gridCols:2,
+    items: S.exec.actions.map(a=>({id:a.id,goal:a.goal,title:a.title,text:a.text,urgency:a.urgency})),
+    schema:[
+      {key:'goal',    label:'Goal Ref',    type:'text',   default:'Goal ?'},
+      {key:'title',   label:'Title',       type:'text',   default:'New Action'},
+      {key:'urgency', label:'Color',       type:'select', options:['blue','amber','red','green'], default:'blue'},
+      {key:'text',    label:'Description', type:'textarea',default:''}
+    ],
+    onSave(items, note){
+      const chg=[{field:'count',label:'Action Count',oldVal:S.exec.actions.length,newVal:items.length}];
+      S.exec.actions = items.map((item,i)=>({
+        id:item.id||'ap'+i, goal:item.goal, title:item.title,
+        text:item.text, urgency:item.urgency
+      }));
+      logChange('exec','Executive','actions','ap',chg,note);
+      renderExec(); saveState();
+    }
+  });
+}
+
+// ══════════════════════════════════════════════════════════════
+// INSIGHT BULLETS RENDERER
+// ══════════════════════════════════════════════════════════════
+function renderInsightBullets(text){
+  if(!text) return '';
+  // Split on explicit newlines first, then fall back to ". Capital" splits
+  let lines = text.split(/\n/).map(s=>s.trim()).filter(s=>s.length>3);
+  if(lines.length<=1){
+    // Split on '. ' followed by capital letter or digit
+    lines = text.split(/\.\s+(?=[A-Z\d])/g).map(s=>s.trim()).filter(s=>s.length>3);
+  }
+  if(lines.length<=1) return `<p style="line-height:1.65;font-size:12.5px;">${escHtml(text)}</p>`;
+  return `<ul class="insight-list">${
+    lines.map(l=>`<li>${escHtml(l.replace(/\.$/,''))}.</li>`).join('')
+  }</ul>`;
+}
+
+// ══════════════════════════════════════════════════════════════
+// AUTO-RECALCULATION ENGINE
+// ══════════════════════════════════════════════════════════════
+function parseNumVal(str){
+  if(!str) return null;
+  const s=String(str).trim();
+  if(['TBD','—','N/A',''].includes(s)) return null;
+  // Fraction: 207/230 → percentage
+  const frac=s.match(/^([\d.]+)\/([\d.]+)/);
+  if(frac) return (parseFloat(frac[1])/parseFloat(frac[2]))*100;
+  // Percentage
+  const pct=s.match(/([\d.]+)%/);
+  if(pct) return parseFloat(pct[1]);
+  // Plain number
+  const num=s.match(/^([\d.]+)/);
+  if(num) return parseFloat(num[0]);
+  return null;
+}
+
+function parseTgtVal(str){
+  if(!str) return null;
+  const s=String(str).trim();
+  if(['TBD','—','N/A',''].includes(s)) return null;
+  // ≥ / >= type
+  const ge=s.match(/[≥>]=?\s*([\d.]+)/);
+  if(ge) return {type:'gte', val:parseFloat(ge[1])};
+  // ≤ / <= type (lower is better)
+  const le=s.match(/[≤<]=?\s*([\d.]+)/);
+  if(le) return {type:'lte', val:parseFloat(le[1])};
+  // Range: 10–20% → midpoint
+  const rng=s.match(/([\d.]+)[–\-–]([\d.]+)/);
+  if(rng) return {type:'range', lo:parseFloat(rng[1]), hi:parseFloat(rng[2]), val:(parseFloat(rng[1])+parseFloat(rng[2]))/2};
+  // Percentage
+  const pct=s.match(/([\d.]+)%/);
+  if(pct) return {type:'exact', val:parseFloat(pct[1])};
+  // Plain number
+  const num=s.match(/^([\d.]+)/);
+  if(num) return {type:'exact', val:parseFloat(num[0])};
+  return null;
+}
+
+function autoRecalc(kpi, _oldCurrent){
+  const curr=parseNumVal(kpi.current);
+  const prev=parseNumVal(kpi.prev);
+
+  // ── 1. TREND (compare current vs previous)
+  if(curr!==null && prev!==null && String(kpi.prev).trim()!=='—'){
+    const diff=curr-prev;
+    const mag=prev!==0 ? Math.abs(diff/prev) : (Math.abs(diff)>0?1:0);
+    if(diff>0) kpi.trend=mag>=0.15?'↑↑':'↑';
+    else if(diff<0) kpi.trend=mag>=0.15?'↓↓':'↓';
+    else kpi.trend='→';
+  }
+
+  // ── 2. RANGE KPI
+  if(kpi.isRange){
+    // Parse "3.5–9.4%" into lo/hi
+    const rng=String(kpi.current).match(/([\d.]+)[–\-]([\d.]+)/);
+    if(rng){
+      kpi.rangeCurrLo=parseFloat(rng[1]);
+      kpi.rangeCurrHi=parseFloat(rng[2]);
+    } else if(curr!==null){
+      kpi.rangeCurrLo=curr; kpi.rangeCurrHi=curr;
+    }
+    // Status: check if current range overlaps with target zone
+    const lo=kpi.rangeCurrLo, hi=kpi.rangeCurrHi;
+    const tLo=kpi.rangeTgtLo||0, tHi=kpi.rangeTgtHi||100;
+    const overlap=(hi>=tLo && lo<=tHi);
+    const within=(lo>=tLo && hi<=tHi);
+    const partialBelow=(hi<tLo);
+    const overRatio=tLo>0?lo/tLo:1;
+    if(within||overlap){ kpi.status='On Track'; }
+    else if(overRatio>=0.7){ kpi.status='At Risk'; }
+    else{ kpi.status='Off Track'; }
+    return; // range KPIs done
+  }
+
+  // ── 3. STANDARD KPI
+  if(curr===null) return;
+  const tgtParsed=parseTgtVal(kpi.target);
+  if(!tgtParsed) return;
+
+  let ratio=0;
+  const tv=tgtParsed.val;
+
+  if(tgtParsed.type==='lte'){
+    // Lower is better (e.g. ≤24): ratio = target/current (higher = better performance)
+    ratio=tv>0?Math.min(1,tv/curr):1;
+  } else if(tgtParsed.type==='range'){
+    // On track if current >= lo, ideal at hi
+    ratio=tgtParsed.hi>0?curr/tgtParsed.hi:0;
+    // Bonus: if within range, give full credit
+    if(curr>=tgtParsed.lo && curr<=tgtParsed.hi) ratio=1.0;
+  } else if(tgtParsed.type==='gte'){
+    ratio=tv>0?curr/tv:0;
+  } else {
+    // exact
+    ratio=tv>0?curr/tv:0;
+  }
+
+  kpi.barPct=Math.min(100,Math.max(0,ratio*100));
+
+  // ── Status & Color from ratio
+  if(kpi.barPct>=95){      kpi.status='On Track'; kpi.barColor='green'; }
+  else if(kpi.barPct>=85){ kpi.status='On Track'; kpi.barColor='green'; }
+  else if(kpi.barPct>=70){ kpi.status='At Risk';  kpi.barColor='amber'; }
+  else if(kpi.barPct>=40){ kpi.status='Off Track';kpi.barColor='amber'; }
+  else if(kpi.barPct>0){   kpi.status='Off Track';kpi.barColor='amber'; }
+  else {                   kpi.status='Pending';  kpi.barColor='gray';  }
+
+  // Special: 100% target
+  if(tgtParsed.type==='exact'&&tv===100){
+    if(curr>=100){kpi.status='On Track';kpi.barColor='green';}
+  }
+}
+
+// Roll up goal status from its KPIs
+function rollupGoalStatus(gid){
+  const g=goalById(gid);
+  if(!g||!g.kpis||!g.kpis.length) return;
+  const kpis=g.kpis.filter(k=>k.status!=='Pending'&&k.status!=='Not Started');
+  if(!kpis.length) return;
+  if(kpis.some(k=>k.status==='Off Track')){g.status='At Risk';}
+  else if(kpis.some(k=>k.status==='At Risk')){g.status='At Risk';}
+  else{g.status='On Track';}
+}
+
+// ══════════════════════════════════════════════════════════════
+// PRESENCE / HEARTBEAT — track who is currently online
+// ══════════════════════════════════════════════════════════════
+const PRESENCE_KEY='execPresence2026';
+let _presenceTimer=null;
+
+function writePresence(){
+  if(!CU) return;
+  try{
+    const raw=localStorage.getItem(PRESENCE_KEY);
+    const all=raw?JSON.parse(raw):{};
+    const tabLabels={cover:'Intro',g1:'Goal 1',g2:'Goal 2',g3:'Goal 3',g4:'Goal 4',g5:'Goal 5',g6:'Goal 6',exec:'Executive',tx:'Transactions',admin:'Admin',profile:'Profile'};
+    all[CU.id]={name:CU.name,color:CU.avatarColor||'#1A5FAD',role:CU.role,tab:tabLabels[_activeTab]||_activeTab,ts:Date.now()};
+    localStorage.setItem(PRESENCE_KEY,JSON.stringify(all));
+    broadcastChange('presence',null);
+  }catch(e){}
+}
+
+function readPresence(){
+  try{
+    const raw=localStorage.getItem(PRESENCE_KEY);
+    if(!raw) return [];
+    const all=JSON.parse(raw);
+    const cutoff=Date.now()-30000;
+    return Object.values(all).filter(p=>p.ts>cutoff&&(!CU||p.name!==CU.name));
+  }catch(e){ return []; }
+}
+
+function startPresenceHeartbeat(){
+  writePresence();
+  _presenceTimer=setInterval(writePresence,10000);
+  window.addEventListener('beforeunload',()=>{
+    try{
+      const raw=localStorage.getItem(PRESENCE_KEY);
+      if(!raw||!CU) return;
+      const all=JSON.parse(raw);
+      delete all[CU.id];
+      localStorage.setItem(PRESENCE_KEY,JSON.stringify(all));
+    }catch(e){}
+  });
+}
+
+function renderOnlinePills(){
+  const others=readPresence();
+  if(!others.length) return '<span style="font-size:12px;color:var(--muted);">No other users currently active</span>';
+  return `<div class="online-pills">${others.map(p=>`<div class="online-pill"><div class="pulse"></div><span style="font-size:10px;font-weight:700;">${escHtml(initials(p.name))}</span>&nbsp;${escHtml(p.name)}<span style="color:rgba(255,255,255,.35);font-size:10px;margin-left:3px;">· ${escHtml(p.tab||'')}</span></div>`).join('')}</div>`;
+}
+
+// ══════════════════════════════════════════════════════════════
+// TAB & HEADER SYSTEM
+// ══════════════════════════════════════════════════════════════
+let _activeTab='cover';
+function showTab(id){
+  document.querySelectorAll('.tab-content').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el=>el.classList.remove('active'));
+  const tc=document.getElementById('tab-'+id);
+  const nb=document.getElementById('navbtn-'+id);
+  if(tc) tc.classList.add('active');
+  if(nb) nb.classList.add('active');
+  _activeTab=id;
+  writePresence();
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='tx') rerenderTx();
+  if(id==='admin') renderAdmin();
+  if(id==='profile') renderProfile();
+}
+
+function buildHeader(){
+  // User info area
+  const hr=document.getElementById('headerRight');
+  const showToggle=_originalMode==='editor';
+  const fbConnected=isCloudReady();
+  const syncPill=isSysAdmin()&&CM==='editor'
+    ? `<button class="header-icon-btn" onclick="openCloudSetup()" title="${fbConnected?'Cloud sync active — click to reconfigure':'Not connected to cloud — click to set up'}" style="${fbConnected?'border-color:rgba(74,222,128,.35);color:#4ADE80;':'border-color:rgba(252,211,77,.35);color:#FCD34D;'}"><span class="sync-dot ${fbConnected?'sync-dot-live':'sync-dot-offline'}" id="syncDot" style="width:7px;height:7px;display:inline-block;margin-right:4px;"></span><span class="sync-label">${fbConnected?'☁ Cloud Sync':'⚙ Setup Cloud'}</span></button>`
+    : `<div class="sync-status-pill" title="${fbConnected?'Cloud sync active — all machines share data':'Local only — admin needs to configure cloud sync'}"><div class="sync-dot ${fbConnected?'sync-dot-live':'sync-dot-offline'}" id="syncDot"></div><span class="sync-label">${fbConnected?'☁ Cloud':'Local'}</span></div>`;
+  const toggleBtn=!showToggle?'':CM==='editor'
+      ?`<button class="mode-toggle-btn to-preview" onclick="toggleMode()" title="Switch to read-only preview mode">👁 Preview Mode</button>`
+      :`<button class="mode-toggle-btn to-editor" onclick="toggleMode()" title="Switch back to edit mode">✎ Editor Mode</button>`;
+  hr.innerHTML=`
+    ${syncPill}
+    ${toggleBtn}
+    <span id="headerTxCount" class="header-icon-btn" style="cursor:pointer;" onclick="showTab('tx')">📝 ${S.transactions.length}</span>
+    <span class="mode-badge ${CM==='editor'?'mode-editor':'mode-preview'}">${CM==='editor'?'✎ Editor':'👁 Preview'}</span>
+    ${CM==='editor'?`<button class="header-icon-btn" onclick="showTab('profile')">👤 Profile</button>`:''}
+    ${isSysAdmin()&&CM==='editor'?`<button class="header-icon-btn" onclick="showTab('admin')" style="border-color:rgba(196,181,253,.3);color:rgba(196,181,253,.8);">🛡 Admin</button>`:''}
+    <div class="user-chip" onclick="${CM==='editor'?`showTab('profile')`:'void(0)'}">${avatarHtml(CU,26)}<div><div class="user-chip-name">${escHtml(CU.name)}</div><div class="user-chip-role">${CU.role}</div></div></div>
+    <button class="header-icon-btn logout" onclick="doLogout()">⏏ Sign Out</button>`;
+
+  // Build nav tabs
+  const nav=document.getElementById('navTabs');
+  const tabs=[
+    {id:'cover',label:'📋 Intro'},
+    ...S.goals.map(g=>({id:g.id,label:`G${g.num} · ${g.name.split(' ').slice(0,2).join(' ')}`,owned:CU&&CU.goalIds&&CU.goalIds.includes(g.id)})),
+    {id:'exec',label:'🏆 Executive'},
+    ...(CM==='editor'?[{id:'tx',label:'📋 Transactions',cls:'special'}]:[]),
+    ...(isSysAdmin()&&CM==='editor'?[{id:'admin',label:'🛡 Admin',cls:'admin-tab'}]:[]),
+    ...(CM==='editor'?[{id:'profile',label:'👤 Profile',cls:'special'}]:[])
+  ];
+  nav.innerHTML=tabs.map(t=>`<button class="tab-btn${t.cls?' '+t.cls:''}${_activeTab===t.id?' active':''}" id="navbtn-${t.id}" onclick="showTab('${t.id}')">${escHtml(t.label)}${t.owned?'<span style="color:var(--accent);font-size:9px;margin-left:3px;">★</span>':''}</button>`).join('');
+
+  // Build tab containers
+  const tc=document.getElementById('tabContainers');
+  const tabIds=['cover','g1','g2','g3','g4','g5','g6','exec','tx','admin','profile'];
+  tc.innerHTML=tabIds.map(id=>`<div class="tab-content${id==='cover'?' active':''}" id="tab-${id}"></div>`).join('');
+}
+
+function rerenderGoal(gid){
+  if(gid==='exec') renderExec();
+  else if(gid==='cover') renderCover();
+  else renderGoalPage(gid);
+  renderCover();
+}
+function rerenderAllGoals(){
+  renderCover();
+  S.goals.forEach(g=>renderGoalPage(g.id));
+  renderExec();
+}
+
+// ══════════════════════════════════════════════════════════════
+// BOOT
+// ══════════════════════════════════════════════════════════════
+function bootApp(){
+  initSyncChannel();
+  startPresenceHeartbeat();
+  buildHeader();
+  renderCover();
+  S.goals.forEach(g=>renderGoalPage(g.id));
+  renderExec();
+  renderTransactions();
+  updateTxBadge();
+  showTab('cover');
+}
+
+// INIT — runs every time the page loads (including refresh)
+loadState();
+loadUsers();
+populateLoginUsers();
+
+// If a valid session exists (e.g. after a page refresh), restore it silently
+if(restoreSession()){
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('appScreen').style.display='block';
+  bootApp();
+} else {
+  // No session — show login screen normally
+  document.getElementById('loginScreen').style.display='flex';
+  document.getElementById('appScreen').style.display='none';
+}
+</script>
+</body>
+</html>
